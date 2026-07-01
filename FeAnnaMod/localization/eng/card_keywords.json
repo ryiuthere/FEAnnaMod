@@ -1,0 +1,8 @@
+{
+  "FEANNAMOD-SPENDTHRIFT.title": "Spendthrift",
+  "FEANNAMOD-SPENDTHRIFT.description": "#Spendthrift X: If you have at least X *Bullion, the listed bonus effect occurs.",
+  "FEANNAMOD-SELL.title": "Sell",
+  "FEANNAMOD-SELL.description": "#Sell X: Gain X Pocket Change.",
+  "FEANNAMOD-SPEND.title": "Spend",
+  "FEANNAMOD-SPEND.description": "#Spend X: Lose X Pocket Change. Only playable if you have at least X Pocket Change."
+}

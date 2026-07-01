@@ -1,0 +1,22 @@
+{
+  "FEANNAMOD-STRIKE_MERCHANT.title": "Strike",
+  "FEANNAMOD-STRIKE_MERCHANT.description": "#Deal !Damage! damage.",
+  "FEANNAMOD-DEFEND_MERCHANT.title": "Defend",
+  "FEANNAMOD-DEFEND_MERCHANT.description": "#Gain !Block! *Block.",
+  "FEANNAMOD-SELL_WARES.title": "Sell Wares",
+  "FEANNAMOD-SELL_WARES.description": "#Transform a card in your hand into a *Bullion.",
+  "FEANNAMOD-BAIT.title": "Bait",
+  "FEANNAMOD-BAIT.description": "#Deal !Damage! damage.\nGain !Vantage! *Vantage.",
+  "FEANNAMOD-BRAVE_LANCE.title": "Brave Lance",
+  "FEANNAMOD-BRAVE_LANCE.description": "#Deal !Damage! damage.\nGain !Vantage! *Vantage.",
+  "FEANNAMOD-GLASS_LANCE.title": "Glass Lance",
+  "FEANNAMOD-GLASS_LANCE.description": "#*Spend !Spend!.\nDeal !Damage! damage.\nAdd a copy of this card to your hand.",
+  "FEANNAMOD-IRON_LANCE.title": "Iron Lance",
+  "FEANNAMOD-IRON_LANCE.description": "#Deal !Damage! damage.\nAdd a+n Upgraded+ *Bullion to your hand.",
+  "FEANNAMOD-SPEAR.title": "Merchant Spear",
+  "FEANNAMOD-SPEAR.description": "#Deal !Damage! damage.\n*Spendthrift !Spendthrift!: Apply !Weak! *Weak.",
+  "FEANNAMOD-BULLION.title": "Bullion",
+  "FEANNAMOD-BULLION.description": "#Gain !Block! *Block.\n*Sell !Sell!.",
+  "FEANNAMOD-EXCHANGE.title": "Exchange",
+  "FEANNAMOD-EXCHANGE.description": "#*Spend !Spend!.\nGain !Block! *Block.\nAdd -a-+2+ *Bullion to your hand."
+}

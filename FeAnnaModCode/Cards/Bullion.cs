@@ -1,0 +1,41 @@
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+
+namespace FeAnnaMod.FeAnnaModCode.Cards;
+
+/// <summary>
+/// Gain 4 Block. Sell 5 (gain 5 Pocket Change). Exhaust.
+/// </summary>
+public class Bullion() : FeAnnaModCard(1,
+    CardType.Skill, CardRarity.Token,
+    TargetType.None)
+{
+    private const int BlockAmount = 4;
+    private const int BlockUpgradeAmount = 2;
+    private const int SellAmount = 1;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new BlockVar(BlockAmount, default), new IntVar("Sell", SellAmount)];
+
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, CardKeyword.Retain];
+
+    protected override async Task OnPlay(
+        PlayerChoiceContext choiceContext,
+        CardPlay play)
+    {
+        if (CombatState is null)
+        {
+            return;
+        }
+
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block.BaseValue, default, play, false);
+        await Sell(choiceContext, DynamicVars["Sell"].BaseValue);
+    }
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Block.BaseValue += BlockUpgradeAmount;
+    }
+}

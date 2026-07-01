@@ -1,0 +1,16 @@
+{
+  "FEANNAMOD-FE_ANNA_MOD.aromaPrinciple": "Lore",
+  "FEANNAMOD-FE_ANNA_MOD.banter.alive.endTurnPing": "Co-op hurry up end turn ping message",
+  "FEANNAMOD-FE_ANNA_MOD.banter.dead.endTurnPing": "...",
+  "FEANNAMOD-FE_ANNA_MOD.cardsModifierDescription": "__ cards will now appear in rewards and shops.",
+  "FEANNAMOD-FE_ANNA_MOD.cardsModifierTitle": "__ Cards",
+  "FEANNAMOD-FE_ANNA_MOD.description": "Character Selection\nScreen Description",
+  "FEANNAMOD-FE_ANNA_MOD.eventDeathPrevention": "Co-op survival line",
+  "FEANNAMOD-FE_ANNA_MOD.goldMonologue": "Line spoken when obtaining a large amount of gold",
+  "FEANNAMOD-FE_ANNA_MOD.possessiveAdjective": "her",
+  "FEANNAMOD-FE_ANNA_MOD.pronounObject": "her",
+  "FEANNAMOD-FE_ANNA_MOD.pronounPossessive": "hers",
+  "FEANNAMOD-FE_ANNA_MOD.pronounSubject": "she",
+  "FEANNAMOD-FE_ANNA_MOD.title": "The Merchant",
+  "FEANNAMOD-FE_ANNA_MOD.titleObject": "The Merchant"
+}
