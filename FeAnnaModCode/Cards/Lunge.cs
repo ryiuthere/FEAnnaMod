@@ -3,6 +3,7 @@ using FeAnnaMod.FeAnnaModCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -22,6 +23,8 @@ public class Lunge() : FeAnnaModCard(1,
 
     // Plan: after being played, this card is routed into the Plan pile (bottom) rather than the discard.
     protected override PileType GetResultPileTypeForCardPlay() => PlanPile.Plan;
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(FeAnnaModKeywords.Plan)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,

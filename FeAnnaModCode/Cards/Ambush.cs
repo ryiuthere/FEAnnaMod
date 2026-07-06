@@ -1,7 +1,10 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace FeAnnaMod.FeAnnaModCode.Cards;
@@ -17,9 +20,14 @@ public class Ambush() : FeAnnaModCard(1,
     private const int DamageAmount = 8;
     private const int UpgradedDamageAmount = 12;
 
+    // Token: render as a colorless card. Only visual/category; keeps it out of the colorless pool.
+    public override CardPoolModel VisualCardPool => ModelDb.CardPool<ColorlessCardPool>();
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(DamageAmount, ValueProp.Move)];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(FeAnnaModKeywords.Plan)];
 
     protected override void OnUpgrade()
     {

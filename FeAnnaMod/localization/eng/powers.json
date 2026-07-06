@@ -16,5 +16,8 @@
   "FEANNAMOD-PLAN_POWER.smartDescription": "#At the start of your turn, if your Plan pile has cards, draw one with its cost reduced by 1 until played.",
   "FEANNAMOD-MEETING_ROOM_POWER.title": "Meeting Room",
   "FEANNAMOD-MEETING_ROOM_POWER.description": "#Cards drawn from your Plan pile are Upgraded.",
-  "FEANNAMOD-MEETING_ROOM_POWER.smartDescription": "#Cards drawn from your Plan pile are Upgraded."
+  "FEANNAMOD-MEETING_ROOM_POWER.smartDescription": "#Cards drawn from your Plan pile are Upgraded.",
+  "FEANNAMOD-MERCHANT_FORM_POWER.title": "Merchant Form",
+  "FEANNAMOD-MERCHANT_FORM_POWER.description": "#At the start of your turn, gain {Amount} *Bullion.",
+  "FEANNAMOD-MERCHANT_FORM_POWER.smartDescription": "#At the start of your turn, gain {Amount} *Bullion."
 }

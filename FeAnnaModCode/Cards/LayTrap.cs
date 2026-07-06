@@ -3,6 +3,7 @@ using FeAnnaMod.FeAnnaModCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -16,10 +17,14 @@ public class LayTrap() : FeAnnaModCard(2,
     TargetType.Self)
 {
     private const int BlockAmount = 8;
+    private const int UpgradeBlockAmount = 3;
     private const int PlanCount = 1;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new BlockVar(BlockAmount, ValueProp.Move), new IntVar("Plan", PlanCount)];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromKeyword(FeAnnaModKeywords.Plan), HoverTipFactory.FromCard<Ambush>()];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -48,5 +53,10 @@ public class LayTrap() : FeAnnaModCard(2,
 
             await CardPileCmd.AddGeneratedCardToCombat(ambush, PlanPile.Plan, Owner, CardPilePosition.Bottom);
         }
+    }
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Block.UpgradeValueBy(UpgradeBlockAmount);
     }
 }

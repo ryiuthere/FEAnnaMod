@@ -1,6 +1,7 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -24,6 +25,9 @@ public class Exchange() : FeAnnaModCard(1,
 
     // Spend gates playability: unplayable unless the owner has enough Pocket Change.
     protected override bool IsPlayable => CanSpend(SpendAmount);
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromKeyword(FeAnnaModKeywords.Spend), HoverTipFactory.FromCard<Bullion>()];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,

@@ -1,6 +1,7 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -25,6 +26,9 @@ public class Spear() : FeAnnaModCard(2,
         new IntVar("Spendthrift", SpendthriftAmount),
         new IntVar("Weak", WeakAmount)
     ];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromKeyword(FeAnnaModKeywords.Spendthrift), HoverTipFactory.FromPower<WeakPower>()];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
