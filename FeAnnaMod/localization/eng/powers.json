@@ -1,11 +1,20 @@
 {
   "FEANNAMOD-POCKET_CHANGE_POWER.title": "Pocket Change",
-  "FEANNAMOD-POCKET_CHANGE_POWER.description": "#Lose 1 *Dexterity for every 10 Pocket Change.\nAt the end of combat, gain *Gold equal to your Pocket Change.",
-  "FEANNAMOD-POCKET_CHANGE_POWER.smartDescription": "#Lose 1 *Dexterity for every 10 Pocket Change.\nAfter combat, gain {PocketChangePower:diff()} *Gold.",
+  "FEANNAMOD-POCKET_CHANGE_POWER.description": "#Lose 1 *Dexterity for every 5 Pocket Change.\nAt the end of combat, gain *Gold equal to your Pocket Change.",
+  "FEANNAMOD-POCKET_CHANGE_POWER.smartDescription": "#Lose 1 *Dexterity for every 5 Pocket Change.\nAfter combat, gain {Amount} *Gold.",
   "FEANNAMOD-OVER_ENCUMBERED_POWER.title": "Over-Encumbered",
   "FEANNAMOD-OVER_ENCUMBERED_POWER.description": "Lose Dexterity equal to this power's stacks this turn.",
-  "FEANNAMOD-OVER_ENCUMBERED_POWER.smartDescription": "-{OverEncumberedPower:diff()} [gold]Dexterity[/gold].",
+  "FEANNAMOD-OVER_ENCUMBERED_POWER.smartDescription": "-{Amount} [gold]Dexterity[/gold].",
   "FEANNAMOD-VANTAGE_POWER.title": "Vantage",
   "FEANNAMOD-VANTAGE_POWER.description": "#At the end of your turn, deal damage to enemies intending to attack.\nRemove upon taking unblocked combat damage.",
-  "FEANNAMOD-VANTAGE_POWER.smartDescription": "#At the end of your turn, deal {VantagePower:diff()} damage to enemies intending to attack.\nRemove upon taking unblocked combat damage."
+  "FEANNAMOD-VANTAGE_POWER.smartDescription": "#At the end of your turn, deal {Amount} damage to enemies intending to attack.\nRemove upon taking unblocked combat damage.",
+  "FEANNAMOD-POSITIONING_POWER.title": "Positioning",
+  "FEANNAMOD-POSITIONING_POWER.description": "#Whenever you gain *Vantage, gain !Block! *Block.",
+  "FEANNAMOD-POSITIONING_POWER.smartDescription": "#Whenever you gain *Vantage, gain !Block! *Block.",
+  "FEANNAMOD-PLAN_POWER.title": "Plan",
+  "FEANNAMOD-PLAN_POWER.description": "#At the start of your turn, if your Plan pile has cards, draw one with its cost reduced by 1 until played.",
+  "FEANNAMOD-PLAN_POWER.smartDescription": "#At the start of your turn, if your Plan pile has cards, draw one with its cost reduced by 1 until played.",
+  "FEANNAMOD-MEETING_ROOM_POWER.title": "Meeting Room",
+  "FEANNAMOD-MEETING_ROOM_POWER.description": "#Cards drawn from your Plan pile are Upgraded.",
+  "FEANNAMOD-MEETING_ROOM_POWER.smartDescription": "#Cards drawn from your Plan pile are Upgraded."
 }

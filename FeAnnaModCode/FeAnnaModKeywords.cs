@@ -38,4 +38,13 @@ public static class FeAnnaModKeywords
     [CustomEnum(null)]
     [KeywordProperties(AutoKeywordPosition.None)]
     public static CardKeyword Spend;
+
+    /// <summary>
+    /// Plan: move a card to the bottom of your Plan pile. While your Plan pile has cards, at the
+    /// start of your turn you draw one from it with its cost reduced by 1 until played. Cards call
+    /// FeAnnaModCard.Plan(card) to plan; the turn-start draw is driven by PlanPower.
+    /// </summary>
+    [CustomEnum(null)]
+    [KeywordProperties(AutoKeywordPosition.None)]
+    public static CardKeyword Plan;
 }

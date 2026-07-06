@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
@@ -19,7 +20,7 @@ public class Exchange() : FeAnnaModCard(1,
     private const int BullionUpgradeCount = 1;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new IntVar("Spend", SpendAmount), new BlockVar(BlockAmount, default), new IntVar("BullionCount", BullionCount)];
+        [new IntVar("Spend", SpendAmount), new BlockVar(BlockAmount, ValueProp.Move), new IntVar("BullionCount", BullionCount)];
 
     // Spend gates playability: unplayable unless the owner has enough Pocket Change.
     protected override bool IsPlayable => CanSpend(SpendAmount);
@@ -34,7 +35,7 @@ public class Exchange() : FeAnnaModCard(1,
         }
 
         await Spend(choiceContext, DynamicVars["Spend"].BaseValue);
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block.BaseValue, default, play, false);
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
 
         var bullion = CombatState.CreateCard<Bullion>(Owner);
         await CardPileCmd.AddGeneratedCardToCombat(bullion, PileType.Hand, Owner, CardPilePosition.Top);

@@ -9,12 +9,12 @@ namespace FeAnnaMod.FeAnnaModCode.Powers;
 
 /// <summary>
 /// At the end of combat, gain gold equal to the number of stacks on Pocket Change.
-/// In real time, the owner has 1 Over-Encumbered for every 10 Pocket Change: whenever the stacks
+/// In real time, the owner has 1 Over-Encumbered for every 5 Pocket Change: whenever the stacks
 /// change, Over-Encumbered is set to match (each Over-Encumbered is -1 Dexterity).
 /// </summary>
 public class PocketChangePower : FeAnnaModPower
 {
-    private const int DexPenaltyPer = 10;
+    private const int DexPenaltyPer = 5;
 
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;

@@ -24,15 +24,8 @@ public class WalletRelic : FeAnnaModRelic
 
     public override async Task BeforeCombatStart()
     {
-        // Only grant Pocket Change for gold actually lost (capped by what the player has).
-        var lost = Math.Min(GoldAmount, Owner.Gold);
-        if (lost <= 0)
-        {
-            return;
-        }
-
         Flash();
-        await PlayerCmd.LoseGold(lost, Owner);
-        await PowerCmd.Apply<PocketChangePower>(new ThrowingPlayerChoiceContext(), Owner.Creature, lost, null, null);
+        await PlayerCmd.LoseGold(2, Owner);
+        await PowerCmd.Apply<PocketChangePower>(new ThrowingPlayerChoiceContext(), Owner.Creature, 2, null, null);
     }
 }

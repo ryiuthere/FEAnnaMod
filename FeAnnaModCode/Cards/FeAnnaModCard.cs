@@ -7,6 +7,7 @@ using FeAnnaMod.FeAnnaModCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
 
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
@@ -56,4 +57,61 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
     /// <summary>Spend X: lose X Pocket Change.</summary>
     protected Task Spend(PlayerChoiceContext choiceContext, decimal x) =>
         PowerCmd.Apply<PocketChangePower>(choiceContext, Owner.Creature, -x, Owner.Creature, this);
+
+    /// <summary>
+    /// Plan: move <paramref name="card"/> to the bottom of the owner's Plan pile. Ensures PlanPower
+    /// is active so the card is drawn back (cost reduced by 1 until played) at the start of a turn.
+    /// </summary>
+    protected async Task Plan(PlayerChoiceContext choiceContext, CardModel card)
+    {
+        if (CombatState is null)
+            return;
+
+        if (!Owner.Creature.HasPower<PlanPower>())
+            await PowerCmd.Apply<PlanPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+
+        await CardPileCmd.Add(card, PlanPile.Plan, CardPilePosition.Bottom);
+    }
+
+    /// <summary>
+    /// Draw up to <paramref name="count"/> cards from the top of the owner's Plan pile into hand,
+    /// each with its cost reduced by 1 until played, firing <see cref="OnDrawnFromPlan"/> per card.
+    /// </summary>
+    protected async Task DrawPlanned(PlayerChoiceContext choiceContext, int count)
+    {
+        if (CombatState is null || count <= 0)
+            return;
+
+        if (CardPile.Get(PlanPile.Plan, Owner) is not { } plan)
+            return;
+
+        // Snapshot the top cards before moving them (moving mutates the pile).
+        foreach (var card in plan.Cards.Take(count).ToList())
+            await PullFromPlan(choiceContext, card);
+    }
+
+    /// <summary>
+    /// Move a single card out of the Plan pile into hand (cost -1 until played) and fire its
+    /// <see cref="OnDrawnFromPlan"/> hook. Shared by cards and by PlanPower's turn-start draw.
+    /// </summary>
+    public static async Task PullFromPlan(PlayerChoiceContext choiceContext, CardModel card)
+    {
+        await CardPileCmd.Add(card, PileType.Hand, CardPilePosition.Bottom);
+        card.EnergyCost.AddUntilPlayed(-1);
+
+        // Meeting Room: upgrade the card as it is drawn (before its drawn-from-Plan effect runs).
+        if (card.IsUpgradable && card.Owner.Creature.HasPower<MeetingRoomPower>())
+        {
+            card.UpgradeInternal();
+            card.FinalizeUpgradeInternal();
+        }
+
+        if (card is FeAnnaModCard planned)
+            await planned.OnDrawnFromPlan(choiceContext);
+    }
+
+    /// <summary>
+    /// Called when this card is drawn out of the Plan pile (by PlanPower or an effect). Default: nothing.
+    /// </summary>
+    public virtual Task OnDrawnFromPlan(PlayerChoiceContext choiceContext) => Task.CompletedTask;
 }
