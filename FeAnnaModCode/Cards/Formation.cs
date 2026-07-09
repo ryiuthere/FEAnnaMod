@@ -1,0 +1,31 @@
+using FeAnnaMod.FeAnnaModCode.Powers;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
+
+namespace FeAnnaMod.FeAnnaModCode.Cards;
+
+/// <summary>
+/// Power (multiplayer only). Whenever you gain Block, allies gain 1 Vantage. Innate when upgraded.
+/// </summary>
+public class Formation() : FeAnnaModCard(2,
+    CardType.Power, CardRarity.Rare,
+    TargetType.Self)
+{
+    public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VantagePower>()];
+
+    protected override async Task OnPlay(
+        PlayerChoiceContext choiceContext,
+        CardPlay play)
+    {
+        await PowerCmd.Apply<FormationPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+    }
+
+    protected override void OnUpgrade()
+    {
+        AddKeyword(CardKeyword.Innate);
+    }
+}

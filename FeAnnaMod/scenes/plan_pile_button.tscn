@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3 uid="uid://47xggr8e6opk"]
+
+[ext_resource type="Texture2D" uid="uid://bjhfyfpi3l40p" path="res://FeAnnaMod/images/icons/plan_pile.png" id="1_vgx3q"]
+
+[node name="Root" type="Button"]
+offset_right = 75.0
+offset_bottom = 75.0
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_vgx3q")
+expand_mode = 1
+
+[node name="Count" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "x"
+horizontal_alignment = 1
+vertical_alignment = 1
