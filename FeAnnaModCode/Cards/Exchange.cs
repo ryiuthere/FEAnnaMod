@@ -16,9 +16,8 @@ public class Exchange() : FeAnnaModCard(1,
     TargetType.None)
 {
     private const int SpendAmount = 1;
-    private const int BlockAmount = 3;
+    private const int BlockAmount = 4;
     private const int BullionCount = 1;
-    private const int BullionUpgradeCount = 1;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new IntVar("Spend", SpendAmount), new BlockVar(BlockAmount, ValueProp.Move), new IntVar("BullionCount", BullionCount)];
@@ -42,11 +41,11 @@ public class Exchange() : FeAnnaModCard(1,
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
 
         var bullion = CombatState.CreateCard<Bullion>(Owner);
+        if (IsUpgraded)
+        {
+            bullion.UpgradeInternal();
+            bullion.FinalizeUpgradeInternal();
+        }
         await CardPileCmd.AddGeneratedCardToCombat(bullion, PileType.Hand, Owner, CardPilePosition.Top);
-    }
-
-    protected override void OnUpgrade()
-    {
-        DynamicVars["BullionCount"].BaseValue += BullionUpgradeCount;
     }
 }

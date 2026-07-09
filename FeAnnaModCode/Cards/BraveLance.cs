@@ -15,10 +15,10 @@ public class BraveLance() : FeAnnaModCard(2,
     CardType.Attack, CardRarity.Rare,
     TargetType.AnyEnemy)
 {
-    private const int DamageAmount = 9;
-    private const int UpgradedDamageAmount = 11;
-    private const int VantageAmount = 6;
-    private const int UpgradedVantageAmount = 8;
+    private const int DamageAmount = 8;
+    private const int UpgradedDamageAmount = 10;
+    private const int VantageAmount = 7;
+    private const int UpgradedVantageAmount = 9;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(DamageAmount, ValueProp.Move), new IntVar("Vantage", VantageAmount)];

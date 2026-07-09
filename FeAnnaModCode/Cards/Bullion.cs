@@ -16,7 +16,7 @@ public class Bullion() : FeAnnaModCard(0,
     CardType.Skill, CardRarity.Token,
     TargetType.None)
 {
-    private const int BlockAmount = 4;
+    private const int BlockAmount = 3;
     private const int BlockUpgradeAmount = 2;
     private const int SellAmount = 1;
 
@@ -45,6 +45,6 @@ public class Bullion() : FeAnnaModCard(0,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.BaseValue += BlockUpgradeAmount;
+        DynamicVars.Block.UpgradeValueBy(BlockUpgradeAmount);
     }
 }

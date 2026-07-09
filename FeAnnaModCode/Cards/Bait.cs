@@ -9,14 +9,15 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Deal 1 damage. Gain 8 Vantage. Costs 1 when upgraded.
+/// Deal 1 damage. Gain 4 (6) Vantage.
 /// </summary>
-public class Bait() : FeAnnaModCard(2,
+public class Bait() : FeAnnaModCard(1,
     CardType.Attack, CardRarity.Common,
     TargetType.AnyEnemy)
 {
     private const int DamageAmount = 1;
-    private const int VantageAmount = 8;
+    private const int VantageAmount = 4;
+    private const int UpgradedVantageAmount = 6;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(DamageAmount, ValueProp.Move), new IntVar("Vantage", VantageAmount)];
@@ -41,6 +42,6 @@ public class Bait() : FeAnnaModCard(2,
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars["Vantage"].UpgradeValueBy(UpgradedVantageAmount - VantageAmount);
     }
 }

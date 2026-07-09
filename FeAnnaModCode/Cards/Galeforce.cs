@@ -1,21 +1,27 @@
+using System.Linq;
+using MegaCrit.Sts2.Core.CardSelection;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Draw 2 cards from your Plan pile (each with its cost reduced by 1 until played). Exhaust.
-/// Costs 0 when upgraded.
+/// Plan 1 card from your hand. Gain 1 (2) Energy. Exhaust.
 /// </summary>
-public class Galeforce() : FeAnnaModCard(1,
+public class Galeforce() : FeAnnaModCard(0,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self)
 {
-    private const int DrawAmount = 2;
+    private const int PlanCount = 1;
+    private const int Energy = 1;
+    private const int UpgradedEnergy = 2;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Draw", DrawAmount)];
+    // "Draw" is the plan count (referenced as !Draw! in the loc).
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Draw", PlanCount)];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
@@ -25,11 +31,19 @@ public class Galeforce() : FeAnnaModCard(1,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await DrawPlanned(choiceContext, (int)DynamicVars["Draw"].BaseValue);
-    }
+        if (CombatState is null)
+        {
+            return;
+        }
 
-    protected override void OnUpgrade()
-    {
-        EnergyCost.UpgradeBy(-1);
+        var count = (int)DynamicVars["Draw"].BaseValue;
+        var chosen = await CardSelectCmd.FromHand(
+            prefs: new CardSelectorPrefs(new LocString("card_selection", "TO_PLAN"), count),
+            context: choiceContext, player: Owner, filter: null, source: this);
+
+        foreach (var card in chosen.ToList())
+            await Plan(choiceContext, card);
+
+        await PlayerCmd.GainEnergy(IsUpgraded ? UpgradedEnergy : Energy, Owner);
     }
 }

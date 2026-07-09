@@ -6,8 +6,6 @@ using FeAnnaMod.FeAnnaModCode.Relics;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Cards;
-using MegaCrit.Sts2.Core.Models.Relics;
 
 namespace FeAnnaMod.FeAnnaModCode.Character;
 
@@ -18,6 +16,7 @@ public class FeAnnaMod : PlaceholderCharacterModel
 	public static readonly Color Color = new("B01A00");
 
 	public override Color NameColor => Color;
+	public override Color MapDrawingColor => Color;
 	public override CharacterGender Gender => CharacterGender.Feminine;
 	public override int StartingHp => 70;
 

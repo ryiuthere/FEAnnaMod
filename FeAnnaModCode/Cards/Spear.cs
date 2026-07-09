@@ -15,7 +15,7 @@ public class Spear() : FeAnnaModCard(2,
     CardType.Attack, CardRarity.Basic,
     TargetType.AnyEnemy)
 {
-    private const int DamageAmount = 14;
+    private const int DamageAmount = 9;
     private const int SpendthriftAmount = 1;
     private const int WeakAmount = 1;
     private const int UpgradedWeakAmount = 2;

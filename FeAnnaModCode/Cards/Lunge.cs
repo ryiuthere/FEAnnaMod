@@ -12,12 +12,12 @@ namespace FeAnnaMod.FeAnnaModCode.Cards;
 /// <summary>
 /// Deal 9 (13) damage. Plan (this card goes to the bottom of your Plan pile instead of the discard).
 /// </summary>
-public class Lunge() : FeAnnaModCard(1,
+public class CarefulStrike() : FeAnnaModCard(2,
     CardType.Attack, CardRarity.Common,
     TargetType.AnyEnemy)
 {
     private const int DamageAmount = 9;
-    private const int UpgradedDamageAmount = 13;
+    private const int UpgradedDamageAmount = 12;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(DamageAmount, ValueProp.Move)];
 

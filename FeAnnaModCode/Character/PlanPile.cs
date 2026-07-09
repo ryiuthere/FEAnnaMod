@@ -33,9 +33,12 @@ public class PlanPile : CustomPile
 
     public override bool CardShouldBeVisible(CardModel card) => false;
 
-    // Planned cards animate to the draw pile's location before disappearing into the pile.
+    // Planned cards animate to the Plan pile button. Fall back to the draw pile if it isn't up yet.
     public override Vector2 GetTargetPosition(CardModel model, Vector2 size)
     {
+        if (Patches.PlanPileButtonInjector.PlanButtonCenter is { } center)
+            return center;
+
         var drawPile = NCombatRoom.Instance!.Ui.DrawPile;
         return drawPile.GlobalPosition + drawPile.Size * 0.5f;
     }

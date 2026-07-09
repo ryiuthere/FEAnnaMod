@@ -70,7 +70,25 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
         if (!Owner.Creature.HasPower<PlanPower>())
             await PowerCmd.Apply<PlanPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
 
-        await CardPileCmd.Add(card, PlanPile.Plan, CardPilePosition.Bottom);
+        // Briefly show the card before it settles into the Plan pile.
+        var result = await CardPileCmd.Add(card, PlanPile.Plan, CardPilePosition.Bottom);
+        CardCmd.PreviewCardPileAdd(result);
+    }
+
+    /// <summary>
+    /// Plan a freshly generated card (one not yet in any pile) onto the bottom of the Plan pile,
+    /// with the same center preview and PlanPower activation as <see cref="Plan"/>.
+    /// </summary>
+    protected async Task PlanGenerated(PlayerChoiceContext choiceContext, CardModel card)
+    {
+        if (CombatState is null)
+            return;
+
+        if (!Owner.Creature.HasPower<PlanPower>())
+            await PowerCmd.Apply<PlanPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+
+        var result = await CardPileCmd.AddGeneratedCardToCombat(card, PlanPile.Plan, Owner, CardPilePosition.Bottom);
+        CardCmd.PreviewCardPileAdd(result);
     }
 
     /// <summary>

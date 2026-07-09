@@ -8,14 +8,14 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Power. At the start of your turn, gain 2 (3) Bullion.
+/// Power. At the start of your turn, gain 2 Bullion. You no longer gain Over-Encumbered.
+/// Costs 2 when upgraded.
 /// </summary>
 public class MerchantForm() : FeAnnaModCard(3,
     CardType.Power, CardRarity.Rare,
     TargetType.Self)
 {
     private const int BullionAmount = 2;
-    private const int UpgradedBullionAmount = 3;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Bullion", BullionAmount)];
 
@@ -30,6 +30,6 @@ public class MerchantForm() : FeAnnaModCard(3,
 
     protected override void OnUpgrade()
     {
-        DynamicVars["Bullion"].UpgradeValueBy(UpgradedBullionAmount - BullionAmount);
+        EnergyCost.UpgradeBy(-1);
     }
 }

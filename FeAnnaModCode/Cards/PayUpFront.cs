@@ -16,9 +16,9 @@ public class PayUpFront() : FeAnnaModCard(2,
     CardType.Attack, CardRarity.Uncommon,
     TargetType.AnyEnemy)
 {
-    private const int SpendAmount = 1;
-    private const int DamageAmount = 12;
-    private const int UpgradedDamageAmount = 15;
+    private const int SpendAmount = 2;
+    private const int DamageAmount = 7;
+    private const int UpgradeSpendAmount = 1;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new IntVar("Spend", SpendAmount), new DamageVar(DamageAmount, ValueProp.Move)];
@@ -49,6 +49,6 @@ public class PayUpFront() : FeAnnaModCard(2,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(UpgradedDamageAmount - DamageAmount);
+        DynamicVars["Spend"].UpgradeValueBy(-UpgradeSpendAmount);
     }
 }
