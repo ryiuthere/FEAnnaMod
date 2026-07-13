@@ -20,7 +20,8 @@ public class WalletRelic : FeAnnaModRelic
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new GoldVar(GoldAmount), new IntVar("PocketChange", PocketChangeAmount)];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<PocketChangePower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<PocketChangePower>(), HoverTipFactory.FromPower<OverEncumberedPower>()];
 
     public override async Task BeforeCombatStart()
     {

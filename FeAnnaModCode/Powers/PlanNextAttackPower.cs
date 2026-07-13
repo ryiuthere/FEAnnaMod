@@ -1,4 +1,5 @@
 using System.Linq;
+using FeAnnaMod.FeAnnaModCode.Cards;
 using FeAnnaMod.FeAnnaModCode.Character;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -41,6 +42,9 @@ public class PlanNextAttackPower : FeAnnaModPower
         {
             if (!Owner.HasPower<PlanPower>())
                 await PowerCmd.Apply<PlanPower>(new ThrowingPlayerChoiceContext(), Owner, 1, Owner, null);
+
+            // Routing an attack into the Plan pile is a Plan; fire the trigger (Keikaku, etc.).
+            await FeAnnaModCard.NotifyPlanned(new ThrowingPlayerChoiceContext(), Owner);
 
             // One attack used up: decrement, removing the power when it runs out.
             if (Amount <= 1)

@@ -26,7 +26,7 @@ public class Exchange() : FeAnnaModCard(1,
     protected override bool IsPlayable => CanSpend(SpendAmount);
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromKeyword(FeAnnaModKeywords.Spend), HoverTipFactory.FromCard<Bullion>()];
+        [HoverTipFactory.FromKeyword(FeAnnaModKeywords.Spend), HoverTipFactory.FromCard<Bullion>(IsUpgraded)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,

@@ -10,11 +10,11 @@ namespace FeAnnaMod.FeAnnaModCode.Powers;
 
 /// <summary>
 /// Currency. At the end of combat, gain Gold equal to the stacks (uncapped). While held, the owner
-/// has 1 Over-Encumbered for every 4 Pocket Change (each is -1 Block gained), also uncapped.
+/// has 1 Over-Encumbered for every 5 Pocket Change (each is -1 Block gained), also uncapped.
 /// </summary>
 public class PocketChangePower : FeAnnaModPower
 {
-    private const int DexPenaltyPer = 4;
+    private const int DexPenaltyPer = 5;
 
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
@@ -38,7 +38,7 @@ public class PocketChangePower : FeAnnaModPower
         await base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
     }
 
-    // Keep Over-Encumbered at floor(stacks / 4) by applying the difference from the current value.
+    // Keep Over-Encumbered at floor(stacks / 5) by applying the difference from the current value.
     // Merchant Form makes the owner immune, so desired is 0 while it is active.
     private async Task SyncOverEncumbered(PlayerChoiceContext choiceContext, CardModel? cardSource)
     {

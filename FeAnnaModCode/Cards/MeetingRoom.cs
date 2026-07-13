@@ -13,7 +13,7 @@ namespace FeAnnaMod.FeAnnaModCode.Cards;
 /// <summary>
 /// Power. Planned cards are upgraded when drawn. When upgraded, also plan a card from your hand on play.
 /// </summary>
-public class MeetingRoom() : FeAnnaModCard(2,
+public class MeetingRoom() : FeAnnaModCard(1,
     CardType.Power, CardRarity.Rare,
     TargetType.Self)
 {

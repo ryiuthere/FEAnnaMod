@@ -47,7 +47,8 @@ public class VantagePower : FeAnnaModPower
     // Remove when the owner takes unblocked attack damage.
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
     {
-        if (target == Owner && result.UnblockedDamage > 0 && props.IsPoweredAttack())
+        if (target == Owner && result.UnblockedDamage > 0 && props.IsPoweredAttack()
+            && !Owner.HasPower<SteadyVantagePower>())
         {
             Flash();
             await PowerCmd.Remove(this);

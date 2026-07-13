@@ -1,0 +1,2102 @@
+﻿=======================================================
+===          Harmony Patch Dump Report             ===
+=======================================================
+Generated at: 2026-07-06T15:28:47.5432656-05:00
+User data dir: C:/Users/ralst/AppData/Roaming/SlayTheSpire2
+=======================================================
+
+┌─ [Godot.PackedScene]
+│  Method: Node Instantiate(GenEditState editState)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.SceneConversionPatch.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Achievements.AchievementsHelper]
+│  Method: Void CheckForDefeatedAllEnemiesAchievement(ActModel act, Player localPlayer)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.SkipModdedActAchievementPatch.SkipCustomActs (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Combat.CombatManager]
+│  Method: Task SetupPlayerTurn(Player player, HookPlayerChoiceContext playerChoiceContext)
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.CombatManager_SetupPlayerTurn_MaxHandSizePatch.Transpiler (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Commands.Builders.AttackCommand]
+│  Method: IReadOnlyList`1 GetPossibleTargets()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.AttackCommandGetPossibleTargetsPatch.GetCustomTargets (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Commands.CardCmd]
+│  Method: Task AutoPlay(PlayerChoiceContext choiceContext, CardModel card, Creature target, AutoPlayType type, Boolean skipXCapture, Boolean skipCardPileVisuals)
+│
+│  ├─ Prefixes (2):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Fixes.CardCmdAutoPlayAnyPlayerPatch.RandomAnyPlayer (from BaseLib.dll)
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.AutoPlayCustomTargetPatch.PickRandomCustomTarget (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Commands.CardPileCmd]
+│  Method: Boolean CheckIfDrawIsPossibleAndShowThoughtBubbleIfNot(Player player)
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.CardPileCmd_CheckIfDrawIsPossibleAndShowThoughtBubbleIfNot_MaxHandSizePatch.Transpiler (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Commands.CardPileCmd+<Add>d__9]
+│  Method: Void MoveNext()
+│
+│  ├─ Transpilers (2):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.TheBigPatchToCardPileCmdAdd.BigPatch (from BaseLib.dll)
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.CardPileCmd_Add_MaxHandSizePatch.Transpiler (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Commands.CardPileCmd+<Draw>d__16]
+│  Method: Void MoveNext()
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.CardPileCmd_Draw_MaxHandSizePatch.Transpiler (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Commands.CreatureCmd+<Heal>d__20]
+│  Method: Void MoveNext()
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.ModifyHealAmountPatches.Patch (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Commands.PowerCmd]
+│  Method: Task Apply(PlayerChoiceContext choiceContext, PowerModel power, Creature target, Decimal amount, Creature applier, CardModel cardSource, Boolean silent)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Utils.SelfApplyDebuffPatch.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.ControllerInput.SteamControllerInputStrategy]
+│  Method: Task Init()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [JmcModLib] JmcModLib.Input.SteamInputPatches.Prefix (from JmcModLib.Runtime.dll)
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [JmcModLib] JmcModLib.Input.SteamInputPatches.Postfix (from JmcModLib.Runtime.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.DevConsole.ConsoleCommands.AbstractConsoleCmd]
+│  Method: CompletionResult CompleteArgument(IEnumerable`1 candidates, String[] completedArgs, String partialArg, CompletionType type, Func`3 matchPredicate)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.BetterConsoleAutocompletePatch.UseContainsMatching (from BaseLib.dll)
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.BetterConsoleAutocompletePatch.SortByRelevance (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.DevConsole.ConsoleCommands.CardConsoleCmd]
+│  Method: CmdResult Process(Player issuingPlayer, String[] args)
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.CardConsoleCmd_Process_MaxHandSizePatch.Transpiler (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Entities.Ancients.AncientDialogueSet]
+│  Method: Void PopulateLocKeys(String ancientEntry)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Localization.AddAncientDialogues.AddCharacterDefinedInteractions (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Entities.Cards.ActionTargetExtensions]
+│  Method: Boolean IsSingleTarget(TargetType targetType)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.IsSingleTargetPatch.CustomSingleTargets (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Entities.Cards.CardKeywordExtensions]
+│  Method: String GetLocKeyPrefix(CardKeyword keyword)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.GetCustomLocKey.UseCustomKeywordMap (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Entities.Cards.CardKeywordOrder]
+│  Method: void .cctor()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Localization.AutoKeywordText.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Entities.Cards.CardPile]
+│  Method: CardPile Get(PileType type, Player player)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.GetCombatPile.CheckCustomPile (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Entities.Cards.PileTypeExtensions]
+│  Method: Vector2 GetTargetPosition(PileType pileType, NCard node)
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.GetPilePosition.CustomPilePosition (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Entities.Cards.PileTypeExtensions]
+│  Method: Boolean IsCombatPile(PileType pileType)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.IsCombatPile.CustomIsCombat (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Entities.Players.Player]
+│  Method: Player FromSerializable(SerializablePlayer save)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+LoadExtendedPlayerData.LoadExtendedData (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Entities.Players.Player]
+│  Method: SerializablePlayer ToSerializable()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+PrepExtendedPlayerData.ExtendedDataForPlayer (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Entities.Players.PlayerCombatState]
+│  Method: IReadOnlyList`1 get_AllPiles()
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.SpecialPileInCombat.AddPile (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Entities.RestSite.RestSiteOption]
+│  Method: String get_IconPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomRestSiteOptionIconPath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Helpers.EnergyIconHelper]
+│  Method: String GetPath(String prefix)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomEnergyIconPatches+IconPatch.Prefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Helpers.HandPosHelper]
+│  Method: Single GetAngle(Int32 handSize, Int32 cardIndex)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.HandPosHelperGetPositionPatch.GetAngle (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Helpers.HandPosHelper]
+│  Method: Vector2 GetPosition(Int32 handSize, Int32 cardIndex)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.HandPosHelperGetPositionPatch.GetPosition (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Helpers.HandPosHelper]
+│  Method: Vector2 GetScale(Int32 handSize)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.HandPosHelperGetPositionPatch.GetScale (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Helpers.ImageHelper]
+│  Method: String GetRoomIconOutlinePath(MapPointType mapPointType, RoomType roomType, ModelId modelId)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.RoomIconPathPatch+OutlineImage.CustomOutlinePath (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Helpers.ImageHelper]
+│  Method: String GetRoomIconPath(MapPointType mapPointType, RoomType roomType, ModelId modelId)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.RoomIconPathPatch+MainImage.CustomPath (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Hooks.Hook]
+│  Method: Decimal ModifyDamage(IRunState runState, ICombatState combatState, Creature target, Creature dealer, Decimal damage, ValueProp props, CardModel cardSource, ModifyDamageHookType modifyDamageHookType, CardPreviewMode previewMode, IEnumerable`1& modifiers)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.ModifyBaseDamagePatches+ModifyDamageCalc.AdjustBaseAdditive (from BaseLib.dll)
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.ModifyBaseDamagePatches+ModifyDamageCalc.AdjustBaseMultiplicative (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Hooks.Hook+<AfterCardPlayed>d__16]
+│  Method: Void MoveNext()
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.AfterCardPlayedPatch.AfterPlay (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.HoverTips.HoverTipFactory]
+│  Method: IHoverTip FromKeyword(CardKeyword keyword)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Localization.CustomTooltips+DynamicKeywordTips.CustomKeyword (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.HoverTips.HoverTipFactory]
+│  Method: IHoverTip Static(StaticHoverTip tip, DynamicVar[] vars)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Localization.StaticHoverTipPatch.StaticHoverTipPrefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Localization.DynamicVars.DynamicVar]
+│  Method: DynamicVar Clone()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Extensions.DynamicVarExtensions+CloneTooltips.Copy (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Localization.Formatters.EnergyIconsFormatter]
+│  Method: Boolean TryEvaluateFormat(IFormattingInfo formattingInfo)
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomEnergyIconPatches+TextIconPatch.Transpiler (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Localization.LocManager]
+│  Method: Void Initialize()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.PostModInitPatch.EarlyPostInit (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Localization.LocManager]
+│  Method: IEnumerable`1 ListLocalizationFiles(String path)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Localization.CustomLocTablePatches+ListLocalizationFilesPatch.GetCustomTables (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Localization.LocManager]
+│  Method: Dictionary`2 LoadTable(String path)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Localization.CustomLocTablePatches+LoadTablePatch.EmptyDictFallback (from BaseLib.dll)
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Localization.SimpleLoc.ProcessSimpleLoc (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Localization.LocTable]
+│  Method: LocString GetLocString(String key)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Compatibility.MissingLocPatch.Prefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Localization.LocTable]
+│  Method: String GetRawText(String key)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Compatibility.MissingLocPatch.Prefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Modding.ModManager]
+│  Method: IEnumerable`1 GetModdedLocTables(String language, String file)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Localization.DefaultLoc.LoadDefaultTablesFirst (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.AbstractModel]
+│  Method: AbstractModel MutableClone()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Utils.ICloneableField+CloneSpireFields.ModifyResult (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ActModel]
+│  Method: ActMap CreateMap(RunState runState, Boolean replaceTreasureWithElites)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomActModel+CustomCreateMapPatch.UseCustomMap (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ActModel]
+│  Method: BackgroundAssets GenerateBackgroundAssets(Rng rng)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomActModel+CustomActGenerateBackgroundAssets.UseCustomBackgroundAssets (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ActModel]
+│  Method: Void GenerateRooms(Rng rng, UnlockState unlockState, Boolean isMultiplayer)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.AddCustomAncientsToPool.AddToModelPool (from BaseLib.dll)
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.ActModelGenerateRoomsPatch.ForceAncientToSpawn (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ActModel]
+│  Method: String get_BackgroundScenePath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomActModel+CustomActBackgroundScenePath.UseAltTexture (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ActModel]
+│  Method: String get_MapBotBgPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomActModel+CustomActMapBotBgPath.UseAltTexture (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ActModel]
+│  Method: String get_MapMidBgPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomActModel+CustomActMapMidBgPath.UseAltTexture (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ActModel]
+│  Method: String get_MapTopBgPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomActModel+CustomActMapTopBgPath.UseAltTexture (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ActModel]
+│  Method: String get_RestSiteBackgroundPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomActModel+CustomActRestSiteBackgroundPath.UseAltTexture (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Acts.DeprecatedAct]
+│  Method: IEnumerable`1 GenerateAllEncounters()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [PostModInit] BaseLib.Patches.Content.AddActContent.AddCustomEncounters (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Acts.DeprecatedAct]
+│  Method: IEnumerable`1 get_AllEvents()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [PostModInit] BaseLib.Patches.Content.AddActContent.AddCustomEvents (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Acts.Glory]
+│  Method: IEnumerable`1 GenerateAllEncounters()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [PostModInit] BaseLib.Patches.Content.AddActContent.AddCustomEncounters (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Acts.Glory]
+│  Method: IEnumerable`1 get_AllEvents()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [PostModInit] BaseLib.Patches.Content.AddActContent.AddCustomEvents (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Acts.Hive]
+│  Method: IEnumerable`1 GenerateAllEncounters()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [PostModInit] BaseLib.Patches.Content.AddActContent.AddCustomEncounters (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Acts.Hive]
+│  Method: IEnumerable`1 get_AllEvents()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [PostModInit] BaseLib.Patches.Content.AddActContent.AddCustomEvents (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Acts.Overgrowth]
+│  Method: IEnumerable`1 GenerateAllEncounters()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [PostModInit] BaseLib.Patches.Content.AddActContent.AddCustomEncounters (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Acts.Overgrowth]
+│  Method: IEnumerable`1 get_AllEvents()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [PostModInit] BaseLib.Patches.Content.AddActContent.AddCustomEvents (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Acts.Underdocks]
+│  Method: IEnumerable`1 GenerateAllEncounters()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [PostModInit] BaseLib.Patches.Content.AddActContent.AddCustomEncounters (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Acts.Underdocks]
+│  Method: IEnumerable`1 get_AllEvents()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [PostModInit] BaseLib.Patches.Content.AddActContent.AddCustomEvents (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.AncientEventModel]
+│  Method: String get_MapIconOutlinePath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.MapIconOutlinePath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.AncientEventModel]
+│  Method: String get_MapIconPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.MapIconPath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.AncientEventModel]
+│  Method: String get_RunHistoryIconOutlinePath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.RunHistoryIconOutlinePath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Badges.Badge]
+│  Method: String get_IconPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.BadgeIconGetterPatch.CustomPath (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Badges.BadgePool]
+│  Method: IReadOnlyCollection`1 CreateAll(SerializableRun run, UInt64 playerId, Boolean won)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomBadgesPatch.AddCustomBadgesNew (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: Boolean CanPlayTargeting(Creature target)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.CanPlayTargetingPatch.CustomTargetValidityChecks (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: Void DowngradeInternal()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Hooks.IAfterCardDowngraded+DowngradeHook.Patch (from BaseLib.dll)
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.DowngradeModifiers.DowngradeModifiersOnCard (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: Void FinalizeUpgradeInternal()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.FinalizeModifierUpgrade.FinalizeModifiersOnCard (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: CardModel FromSerializable(SerializableCard save)
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+LoadExtendedCardData.InsertLoad (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: Material get_BannerMaterial()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomCardBannerMaterial.UseAltMaterial (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: String get_BannerMaterialPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomCardBannerMaterialPath.UseAltMaterial (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: Texture2D get_Frame()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomCardFrame.UseAltTexture (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: Material get_FrameMaterial()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomCardFrameMaterial.UseAltMaterial (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: IEnumerable`1 get_HoverTips()
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Localization.ExtraTooltips.AddCustomCardTips (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: Texture2D get_Portrait()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomCardPortrait.UseAltTexture (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: String get_PortraitPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomCardPortraitPath.UseAltTexture (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: String get_PortraitPngPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomCardPortraitPngPath.UseAltTexture (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: String GetDescriptionForPile(PileType pileType, DescriptionPreviewType previewType, Creature target)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Localization.DescriptionOverrides.InvokeCustomizePost (from BaseLib.dll)
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Localization.DescriptionOverrides.TranspileGetDescriptionForPile (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: PileType GetResultPileTypeForCardPlay()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.PurgePatch+OldPurgePatch.GoAwayForever (from BaseLib.dll)
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.ExhaustivePatch+OldExhaustivePatch.ExhaustForExhaustive (from BaseLib.dll)
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.PersistPatch.AltDestination (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: Boolean IsValidTarget(Creature target)
+│
+│  ├─ Prefixes (2):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Fixes.CardModelIsValidTargetAnyPlayerPatch.CheckValidPlayerTarget (from BaseLib.dll)
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.IsValidTargetPatch.CustomValidTargets (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: SerializableCard ToSerializable()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+PrepExtendedCardData.ExtendedDataForCard (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: Void UpdateDynamicVarPreview(CardPreviewMode previewMode, Creature target, DynamicVarSet dynamicVarSet)
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.UpdateModifierPreview.UpdateModifierVars (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardModel]
+│  Method: Void UpgradeInternal()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.UpgradeModifiers.UpgradeModifiersOnCard (from BaseLib.dll)
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Utils.UpgradeInternalPatch.InsertVarUpgrade (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CardPoolModel]
+│  Method: Material get_FrameMaterial()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomCardPoolMaterialPatch.UseCustomMaterial (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Cards.CrashLanding+<OnPlay>d__5]
+│  Method: Void MoveNext()
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.CardOnPlay_MaxHandSizePatch.Transpiler (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Cards.Dredge+<OnPlay>d__5]
+│  Method: Void MoveNext()
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.CardOnPlay_MaxHandSizePatch.Transpiler (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Cards.Pillage+<OnPlay>d__3]
+│  Method: Void MoveNext()
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.CardOnPlay_MaxHandSizePatch.Transpiler (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Cards.Scrawl+<OnPlay>d__3]
+│  Method: Void MoveNext()
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.CardOnPlay_MaxHandSizePatch.Transpiler (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: NCreatureVisuals CreateVisuals()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomCharacterVisuals.UseCustomVisuals (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: CreatureAnimator GenerateAnimator(MegaSprite controller)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.GenerateAnimatorPatch.CustomAnimator (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_ArmPaperTexturePath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.ArmPaperTexturePath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_ArmPointingTexturePath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.ArmPointingTexturePath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_ArmRockTexturePath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.ArmRockTexturePath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_ArmScissorsTexturePath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.ArmScissorsTexturePath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_AttackSfx()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.AttackSfx.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_CastSfx()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CastSfx.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_CharacterSelectBg()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomCharacterSelectBg.UseCustomScene (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_CharacterSelectIconPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CharacterSelectIconPath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_CharacterSelectLockedIconPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CharacterSelectLockedIconPath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_CharacterSelectTransitionPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CharacterSelectTransitionPath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_DeathSfx()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.DeathSfx.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_EnergyCounterPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.EnergyCounterPath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: Control get_Icon()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.Icon.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_IconOutlineTexturePath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.IconOutlineTexturePath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_IconPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.IconPath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_IconTexturePath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.IconTexturePath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_MapMarkerPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.MapMarkerPath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_MerchantAnimPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.MerchantAnimPath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_RestSiteAnimPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.RestSiteAnimPath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_TrailPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.TrailPath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.CharacterModel]
+│  Method: String get_VisualsPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomCharacterVisualPath.UseCustomScene (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.EnchantmentModel]
+│  Method: EnchantmentModel FromSerializable(SerializableEnchantment save)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+LoadExtendedEnchantmentData.LoadExtendedData (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.EnchantmentModel]
+│  Method: String get_IconPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomEnchantmentModel+IconPatch.Prefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.EnchantmentModel]
+│  Method: SerializableEnchantment ToSerializable()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+PrepExtendedEnchantmentData.ExtendedDataForEnchantment (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.EncounterModel]
+│  Method: BackgroundAssets CreateBackgroundAssetsForCustom(Rng rng)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomEncounterModel+ScenePatch.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.EncounterModel]
+│  Method: String get_ScenePath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomEncounterModel+ScenePathPatch.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.EncounterModel]
+│  Method: BackgroundAssets GetBackgroundAssets(ActModel parentAct, Rng rng)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomEncounterModel+GetCustomBackgroundAssets.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.EventModel]
+│  Method: String get_BackgroundScenePath()
+│
+│  ├─ Prefixes (2):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.BackgroundScenePath.Custom (from BaseLib.dll)
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.EventBackgroundScenePath.CustomInitialPortraitPath (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.EventModel]
+│  Method: String get_InitialPortraitPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.InitialPortraitPath.CustomInitialPortraitPath (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Events.TrashHeap]
+│  Method: CardModel[] get_Cards()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.TrashHeapCardsPatch.AddCustomCards (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Events.TrashHeap]
+│  Method: RelicModel[] get_Relics()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.TrashHeapRelicsPatch.AddCustomRelics (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ModelDb]
+│  Method: IEnumerable`1 get_Acts()
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.ModelDbCustomActsPatch.AddCustomActs (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ModelDb]
+│  Method: IEnumerable`1 get_AllCharacters()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.AddCustomCharacters.Patch (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ModelDb]
+│  Method: IEnumerable`1 get_AllSharedAncients()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.CustomAncientExistence.AddCustomAncientForCompendium (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ModelDb]
+│  Method: IEnumerable`1 get_AllSharedCardPools()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.ModelDbSharedCardPoolsPatch.AddCustomPools (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ModelDb]
+│  Method: IEnumerable`1 get_AllSharedEvents()
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.CustomSharedEvents.AddCustomShared (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ModelDb]
+│  Method: IEnumerable`1 get_AllSharedPotionPools()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.ModelDbSharedPotionPoolsPatch.AddCustomPools (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ModelDb]
+│  Method: IEnumerable`1 get_AllSharedRelicPools()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.ModelDbSharedRelicPoolsPatch.AddCustomPools (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ModelDb]
+│  Method: IReadOnlyList`1 get_BadModifiers()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.ModelDbPatches.BadModifiers (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ModelDb]
+│  Method: IReadOnlyList`1 get_GoodModifiers()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.ModelDbPatches.GoodModifiers (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ModelDb]
+│  Method: IReadOnlyList`1 get_MutuallyExclusiveModifiers()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.ModelDbPatches.MutuallyExclusiveModifiers (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ModelDb]
+│  Method: String GetEntry(Type type)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.PrefixIdPatch.AdjustID (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ModelDb]
+│  Method: Void Init()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.GenEnumValues.FindAndGenerate (from BaseLib.dll)
+│  ├─ Postfixes (3):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Utils.CustomCharacterSortPatch.ApplySorting (from BaseLib.dll)
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Localization.ModelLocPatch.AddModelLoc (from BaseLib.dll)
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.ModelDbTargetTypeInitPatch.RegisterTargetTypes (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ModelDb]
+│  Method: Void InitIds()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.PostModInitPatch.LatePostInit (from BaseLib.dll)
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.CustomContentDictionary.ScanCustomBadges (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.ModelDb]
+│  Method: Void Preload()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.RegisterSceneConversions.EnsureScenePathsRegistered (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.MonsterModel]
+│  Method: NCreatureVisuals CreateVisuals()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CreateVisuals.CustomCreateVisuals (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.MonsterModel]
+│  Method: CreatureAnimator GenerateAnimator(MegaSprite controller)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.GenerateAnimatorPatchMonster.CustomAnimator (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.MonsterModel]
+│  Method: String get_AttackSfx()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.AttackSfxMonster.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.MonsterModel]
+│  Method: String get_CastSfx()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CastSfxMonster.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.MonsterModel]
+│  Method: String get_DeathSfx()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.DeathSfxMonster.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.MonsterModel]
+│  Method: String get_VisualsPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.VisualsPath.CustomVisualsPath (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.OrbModel]
+│  Method: Node2D CreateSprite()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomOrbCreateSprite.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.OrbModel]
+│  Method: String get_IconPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomOrbIconPath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.OrbModel]
+│  Method: String get_SpritePath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomOrbSpritePath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.OrbModel]
+│  Method: OrbModel GetRandomOrb(Rng rng)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomOrbRandomPool.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.PotionModel]
+│  Method: PotionModel FromSerializable(SerializablePotion save)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+LoadExtendedPotionData.LoadExtendedData (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.PotionModel]
+│  Method: String get_PackedImagePath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomPotionModel+ImagePatch.Prefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.PotionModel]
+│  Method: String get_PackedOutlinePath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomPotionModel+OutlinePatch.Prefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.PotionModel]
+│  Method: SerializablePotion ToSerializable(Int32 slotIndex)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+PrepExtendedPotionData.ExtendedDataForPotion (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.PowerModel]
+│  Method: Void AddDumbVariablesToDescription(LocString description, Nullable`1 amountOverride)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Localization.PowerModelLocPatch.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.PowerModel]
+│  Method: String get_BigBetaIconPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.BigBetaIconPath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.PowerModel]
+│  Method: String get_BigIconPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.BigIconPath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.PowerModel]
+│  Method: IEnumerable`1 get_HoverTips()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Localization.ExtraTooltips.AddCustomPowerTips (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.PowerModel]
+│  Method: PowerInstanceType get_InstanceType()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomTemporaryPowerModel+NewTemporaryPowerInstancedPatch.MaybeInstanced (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.PowerModel]
+│  Method: String get_PackedIconPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.PackedIconPath.Custom (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.RelicModel]
+│  Method: RelicModel FromSerializable(SerializableRelic save)
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+LoadExtendedRelicData.InsertLoad (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.RelicModel]
+│  Method: String get_BigIconPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.RelicImageOverridePatch.BigIconPath (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.RelicModel]
+│  Method: IEnumerable`1 get_HoverTips()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Localization.ExtraTooltips.AddCustomRelicTips (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.RelicModel]
+│  Method: String get_PackedIconOutlinePath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.RelicImageOverridePatch.PackedIconOutlinePath (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.RelicModel]
+│  Method: String get_PackedIconPath()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.RelicImageOverridePatch.PackedIconPath (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.RelicModel]
+│  Method: SerializableRelic ToSerializable()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+PrepExtendedRelicData.ExtendedDataForRelic (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Relics.ArchaicTooth]
+│  Method: Dictionary`2 get_TranscendenceUpgrades()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.ArchaicToothTranscendenceUpgradesPatch.AddTranscendenceUpgradeForCustomCharacters (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Relics.DustyTome]
+│  Method: Void SetupForPlayer(Player player)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.DustyTomePatch.DustyTomeCardOverride (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Models.Relics.TouchOfOrobas]
+│  Method: RelicModel GetUpgradedStarterRelic(RelicModel starterRelic)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.StarterUpgradePatches.CustomStarterUpgrade (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Multiplayer.Game.Lobby.StartRunLobby]
+│  Method: Void BeginRunLocally(String seed, List`1 modifiers)
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.VanillaRandomCharacterEligibilityPatch.FilterVanillaRandomCharacterList (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Multiplayer.Game.RewardSynchronizer]
+│  Method: Void OnCombatEnded(CombatRoom _)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.RewardSynchronizerPatches.OnCombatEndHandleCustomBufferedMessages (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Multiplayer.Serialization.MessageTypes]
+│  Method: Void Initialize()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Networking.AdjustCustomMessageKeys.Fuckery (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Multiplayer.Serialization.MessageTypes]
+│  Method: Boolean TryGetMessageType(Int32 id, Type& type)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Networking.GetCustomTypes.CustomWrapperTypes (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Audio.NAudioManager]
+│  Method: Void PlayMusic(String music)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Audio.PlayResourcePatch+Music.PlayMusic (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Audio.NAudioManager]
+│  Method: Void PlayOneShot(String path, Dictionary`2 parameters, Single volume)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Audio.PlayResourcePatch+OneShot.PlayResource (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Cards.Holders.NCardHolder]
+│  Method: Void OnUnfocus()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Commands.MultiPileCardSelect+HideTipPatch.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Cards.Holders.NGridCardHolder]
+│  Method: Void OnFocus()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Commands.MultiPileCardSelect+ShowTipPatch.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Cards.NCard]
+│  Method: NCard FindOnTable(CardModel card, Nullable`1 overridePile)
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.GetNCardPile.CheckCustomPiles (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Cards.NCard]
+│  Method: Void Reload()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.ModelUiPatch+CardUi.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Cards.NCardGrid]
+│  Method: Void AssignCardsToRow(List`1 row, Int32 startIndex)
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Commands.MultiPileCardSelect+RefreshPileIndicatorNodePatch.Transpiler (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Cards.NCardGrid]
+│  Method: Void InitGrid()
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Commands.MultiPileCardSelect+AddPileIndicatorNodePatch.Transpiler (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Cards.NCardGrid]
+│  Method: Void SetCards(IReadOnlyList`1 cardsToDisplay, PileType pileType, List`1 sortingPriority, Task taskToWaitOn)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Commands.MultiPileCardSelect+SortCardsPatch.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NCardPlay]
+│  Method: Void ShowMultiCreatureTargetingVisuals()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.ShowMultiCreatureTargetingVisualsPatch.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NCardPlay]
+│  Method: Void TryPlayCard(Creature target)
+│
+│  ├─ Prefixes (2):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Fixes.NCardPlayTryPlayCardAnyPlayerPatch.TryPlayAnyPlayer (from BaseLib.dll)
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.TryPlayCardPatch.StopPlayIfCustomTargetInvalid (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NCombatPilesContainer]
+│  Method: Void Initialize(Player player)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [FeAnnaMod] FeAnnaMod.FeAnnaModCode.Patches.PlanPileButtonInjector.Postfix (from FeAnnaMod.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NCombatUi]
+│  Method: Void Activate(CombatState state)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.EnergyCounterStarAnchorPatch.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NControllerCardPlay]
+│  Method: Task SingleCreatureTargeting(TargetType targetType)
+│
+│  ├─ Prefixes (2):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Fixes.NControllerCardPlaySingleTargetingAnyPlayerPatch.ControllerTargeting (from BaseLib.dll)
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.ControllerSingleCreatureTargetingPatch.CustomControllerTargeting (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NControllerCardPlay]
+│  Method: Void Start()
+│
+│  ├─ Prefixes (2):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Fixes.NControllerCardPlayStartAnyPlayerPatch.ControllerCardPlay (from BaseLib.dll)
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.ControllerStartPatch.CustomControllerPlayStart (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NCreature]
+│  Method: Void AnimTempRevive()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomAnimationPatch.UseCustomReviveAnim (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NCreature]
+│  Method: Void SetAnimationTrigger(String trigger)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomAnimationPatch.SendTriggerToOtherAnimators (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NCreature]
+│  Method: Single StartDeathAnim(Boolean shouldRemove)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomAnimationPatch.AdjustTime (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NCreature+<AnimDie>d__105]
+│  Method: Void MoveNext()
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomAnimationPatch.CustomAnimDie (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NEnergyCounter]
+│  Method: NEnergyCounter Create(Player player)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.EnergyCounterPatch.Prefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NEnergyCounter]
+│  Method: Color get_OutlineColor()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.EnergyCounterOutlineColorPatch.Prefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NHealthBar]
+│  Method: Void RefreshForeground()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.HealthBarForecastPatch.RefreshForegroundPostfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NHealthBar]
+│  Method: Void RefreshMiddleground()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.HealthBarForecastPatch.RefreshMiddlegroundPostfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NHealthBar]
+│  Method: Void RefreshText()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.HealthBarForecastPatch.RefreshTextPostfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NMouseCardPlay]
+│  Method: Task TargetSelection(TargetMode targetMode)
+│
+│  ├─ Prefixes (2):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Fixes.NMouseCardPlayTargetSelectionAnyPlayerPatch.AnyPlayerTargeting (from BaseLib.dll)
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.TargetSelectionPatch.CustomMouseTargetSelection (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NPlayerHand]
+│  Method: Void StartCardPlay(NHandCardHolder holder, Boolean startedViaShortcut)
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Hooks.NPlayerHandStartCardPlayShortcutSafePatch.Transpiler (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NPower]
+│  Method: Void RefreshAmount()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] Baselib.Patches.Utils.TwoAmountPowers.ShowSecondAmount (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NPower]
+│  Method: Void SubscribeToModelEvents()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] Baselib.Patches.Utils.TwoAmountPowers.Subscribe (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NPower]
+│  Method: Void UnsubscribeFromModelEvents()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] Baselib.Patches.Utils.TwoAmountPowers.Unsubscribe (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NTargetManager]
+│  Method: Boolean AllowedToTargetCreature(Creature creature)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.AllowedToTargetCreaturePatch.CustomTargetingAllowed (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NTargetManager]
+│  Method: Void FinishTargeting(Boolean cancel)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [TeamHandView] TeamHandView.Patches.NTargetManagerPatches.RestoreHandPreviewWhenTargetingEnds (from TeamHandView.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NTargetManager]
+│  Method: Void StartTargeting(TargetType validTargetsType, Vector2 startPosition, TargetMode startingMode, Func`1 exitEarlyCondition, Func`2 nodeFilter)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [TeamHandView] TeamHandView.Patches.NTargetManagerPatches.HideHandPreviewWhenVectorTargetingStarts (from TeamHandView.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Combat.NTargetManager]
+│  Method: Void StartTargeting(TargetType validTargetsType, Control control, TargetMode startingMode, Func`1 exitEarlyCondition, Func`2 nodeFilter)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [TeamHandView] TeamHandView.Patches.NTargetManagerPatches.HideHandPreviewWhenControlTargetingStarts (from TeamHandView.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.CommonUi.NControllerManager]
+│  Method: Void _Process(Double delta)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [JmcModLib] JmcModLib.Config.UI.JmcHotkeyProcessPatch.Postfix (from JmcModLib.Runtime.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.CommonUi.NInputManager]
+│  Method: Void _UnhandledInput(InputEvent inputEvent)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [JmcModLib] JmcModLib.Config.UI.JmcHotkeyControllerInputPatch.Postfix (from JmcModLib.Runtime.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.CommonUi.NInputManager]
+│  Method: Void _UnhandledKeyInput(InputEvent inputEvent)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [JmcModLib] JmcModLib.Config.UI.JmcHotkeyKeyboardInputPatch.Postfix (from JmcModLib.Runtime.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Debug.NDebugInfoLabelManager]
+│  Method: Void UpdateText(String commitId)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.ShowModelIdCacheHash.AdjustModdedLabel (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Debug.NDevConsole]
+│  Method: Void UpdateGhostText()
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Features.UpdateGhostTextPatch.RemovePushError (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.GodotExtensions.NScrollableContainer]
+│  Method: Void UpdateScrollLimitBottom()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Config.UI.NNativeScrollableContainer+NScrollableContainer_UpdateScrollLimitBottom_Patch.Prefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Multiplayer.NMultiplayerPlayerState]
+│  Method: Void _ExitTree()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [TeamHandView] TeamHandView.Patches.NMultiplayerPlayerStatePatches.HideHandPreviewBeforeExitTree (from TeamHandView.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Multiplayer.NMultiplayerPlayerState]
+│  Method: Void OnCombatEnded(CombatRoom _)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [TeamHandView] TeamHandView.Patches.NMultiplayerPlayerStatePatches.HideHandPreviewAfterCombat (from TeamHandView.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Multiplayer.NMultiplayerPlayerState]
+│  Method: Void RefreshCombatValues()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [TeamHandView] TeamHandView.Patches.NMultiplayerPlayerStatePatches.RefreshHandPreview (from TeamHandView.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Multiplayer.NMultiplayerPlayerState]
+│  Method: Void UpdateHighlightedState()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [TeamHandView] TeamHandView.Patches.NMultiplayerPlayerStatePatches.UpdateHandPreviewVisibility (from TeamHandView.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.NGame]
+│  Method: Void Quit()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Config.NGameQuitModConfigSavePatch.Prefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Potions.NPotion]
+│  Method: Void Reload()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.ModelUiPatch+PotionUi.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Potions.NPotionPopup]
+│  Method: Void _ExitTree()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [TeamHandView] TeamHandView.Patches.NPotionPopupPatches.RestoreHandPreviewWhenPotionPopupCloses (from TeamHandView.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Potions.NPotionPopup]
+│  Method: Void _Ready()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [TeamHandView] TeamHandView.Patches.NPotionPopupPatches.HideHandPreviewWhenPotionPopupOpens (from TeamHandView.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Relics.NRelic]
+│  Method: Void Reload()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.ModelUiPatch+RelicUi.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Rooms.NCombatBackground]
+│  Method: Void SetLayers(BackgroundAssets bg)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.BaseLibScenes.Acts.NDynamicCombatBackground+NCombatBackgroundSetLayers.CreateLayers (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Rooms.NTreasureRoom]
+│  Method: Void _Ready()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomActModel+CustomActTreasureChest.InsertCustomChestVisualNode (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.CardLibrary.NCardLibrary]
+│  Method: Void _Ready()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomPoolFilters.AdjustFilterScales (from BaseLib.dll)
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomPoolFilters.AddFilters (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.CardLibrary.NCardLibraryGrid]
+│  Method: Void RefreshVisibility()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomCardPoolMarkAsSeenPatch.MarkAllAsSeen (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectButton]
+│  Method: Void Init(CharacterModel character, ICharacterSelectButtonDelegate del)
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.VanillaRandomCharacterEligibilityPatch.FilterVanillaRandomCharacterList (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectScreen]
+│  Method: Void _Ready()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.ScrollCharSelectPatch.AdjustCharSelectButtons (from BaseLib.dll)
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.ScrollCharSelectPatch.AdjustMouseBehavior (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectScreen]
+│  Method: Void InitCharacterButtons()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomCharacterSelectEntryPatch.AddCustomEntryButtons (from BaseLib.dll)
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.HideVanillaCharacterSelectCharactersPatch.FilterVanillaCharacterList (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectScreen]
+│  Method: Void OnEmbarkPressed(NButton _)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomCharacterSelectEntryPatch.OnEmbarkPressedPrefix (from BaseLib.dll)
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomCharacterSelectEntryPatch.OnEmbarkPressedPostfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectScreen]
+│  Method: Void OnSubmenuClosed()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomCharacterSelectEntryPatch.OnSubmenuClosedPrefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectScreen]
+│  Method: Void OnSubmenuOpened()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomCharacterSelectEntryPatch.OnSubmenuOpenedPostfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectScreen]
+│  Method: Void OnUnreadyPressed(NButton _)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomCharacterSelectEntryPatch.OnUnreadyPressedPostfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectScreen]
+│  Method: Void SelectCharacter(NCharacterSelectButton charSelectButton, CharacterModel characterModel)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomCharacterSelectEntryPatch.SelectCharacterPostfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect.NCharacterSelectScreen]
+│  Method: Void UpdateRandomCharacterVisibility()
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.VanillaRandomCharacterEligibilityPatch.FilterVanillaRandomCharacterList (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.CustomRun.NCustomRunScreen]
+│  Method: Void InitCharacterButtons()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.CustomRunScreenScrollPatch.MakeScrollable (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.GameOverScreen.NBadge]
+│  Method: NBadge Create(String id, BadgeRarity rarity)
+│
+│  ├─ Transpilers (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.NBadgeCreateStringPatch.CreateCustomBadge (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.MainMenu.NMainMenu]
+│  Method: Void _Ready()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Utils.InjectMainMenuModConfigPatch.Prefix (from BaseLib.dll)
+│  ├─ Postfixes (4):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Utils.HarmonyPatchDumpMainMenuPatch.Postfix (from BaseLib.dll)
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Utils.NMainMenuReadyOpenLogWindowPatch.Postfix (from BaseLib.dll)
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Utils.InjectMainMenuModConfigPatch.Postfix (from BaseLib.dll)
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Config.NMainMenu_Ready_Patch.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.MainMenu.NMainMenuSubmenuStack]
+│  Method: NSubmenu GetSubmenuType(Type type)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Utils.InjectModConfigSubmenuTypePatch.Prefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.ModdingScreen.NModInfoContainer]
+│  Method: Void Fill(Mod mod)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [JmcModLib] JmcModLib.Config.UI.ModConfigUiBridgePatches.Postfix (from JmcModLib.Runtime.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.PauseMenu.NPauseMenu]
+│  Method: Void _Ready()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [JmcModLib] JmcModLib.UI.PauseMenu.PauseMenuReadyPatch.Postfix (from JmcModLib.Runtime.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.PauseMenu.NPauseMenu]
+│  Method: Void Initialize(IRunState runState)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [JmcModLib] JmcModLib.UI.PauseMenu.PauseMenuInitializePatch.Postfix (from JmcModLib.Runtime.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.PauseMenu.NPauseMenu]
+│  Method: Void OnSaveAndQuitButtonPressed(NButton _)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [JmcModLib] JmcModLib.UI.PauseMenu.PauseMenuSaveAndQuitPatch.Prefix (from JmcModLib.Runtime.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.PauseMenu.NPauseMenu]
+│  Method: Void OnSubmenuOpened()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [JmcModLib] JmcModLib.UI.PauseMenu.PauseMenuOpenedPatch.Postfix (from JmcModLib.Runtime.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.PotionLab.NPotionLab]
+│  Method: Task LoadPotions()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomPotionPoolMarkAsSeenPatch.MarkAllAsSeen (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.RelicCollection.NRelicCollection]
+│  Method: Task LoadRelics()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Abstracts.CustomRelicPoolMarkAsSeenPatch.MarkAllAsSeen (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.Settings.NDropdownPositioner]
+│  Method: Void OnVisibilityChange()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Config.UI.NDropdownPositioner_OnVisibilityChange_Patch.Prefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.Settings.NSettingsScreen]
+│  Method: Void _Ready()
+│
+│  ├─ Postfixes (2):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Utils.InjectSettingsModConfigPatch.Postfix (from BaseLib.dll)
+│  │  ├─ [Priority: 400] [JmcModLib] JmcModLib.Config.UI.ModSettingsTabBridgePatches.Postfix (from JmcModLib.Runtime.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.Settings.NSettingsScreen]
+│  Method: Void OnSubmenuOpened()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [JmcModLib] JmcModLib.Config.UI.ModSettingsTabBridgeOpenPatches.Postfix (from JmcModLib.Runtime.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.Settings.NSettingsScreen]
+│  Method: Void OnSubmenuShown()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Utils.NSettingsScreen_OnSubmenuShown_Patch.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Nodes.Screens.Shops.NMerchantCharacter]
+│  Method: Void PlayAnimation(String anim, Boolean loop)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.UI.MerchantCharacterAnimPatch.SkipAnimIfNotSpine (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Rewards.CardReward]
+│  Method: SerializableReward ToSerializable()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Fixes.CardRewardToSerializablePatch.Prefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Rewards.Reward]
+│  Method: Reward FromSerializable(SerializableReward save, Player player)
+│
+│  ├─ Prefixes (2):
+│  │  ├─ [Priority: 400] [BaseLib] Baselib.Patches.Content.CustomRewardPatches.FromSerializablePrefix (from BaseLib.dll)
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Fixes.RewardFromSerializableExtPatch.Prefix (from BaseLib.dll)
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+LoadExtendedRewardData.LoadExtendedData (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Rewards.Reward]
+│  Method: SerializableReward ToSerializable()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+PrepExtendedRewardData.ExtendedDataForReward (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Rooms.CombatRoom]
+│  Method: CombatRoom FromSerializable(SerializableRoom serializableRoom, IRunState runState)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Fixes.CombatRoomFromSerializableRewardExtPatch.Prefix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Rooms.CombatRoom]
+│  Method: SerializableRoom ToSerializable()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Fixes.CombatRoomToSerializableRewardExtPatch.Postfix (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Runs.RunManager]
+│  Method: SerializableRun CanonicalizeSave(SerializableRun save, UInt64 localPlayerId)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+CanonicalizeExtendedRunData.CanonicalizeExtendedData (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Runs.RunManager]
+│  Method: Void CleanUp(Boolean graceful)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [TeamHandView] TeamHandView.Patches.RunManagerPatches.ClearHandPreviewLockBeforeRunCleanUp (from TeamHandView.dll)
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Networking.RunManagerPatches.DisposeCustomMessageHandlers (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Runs.RunManager]
+│  Method: Void GenerateRooms()
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.CurrentGeneratingRunState.GetState (from BaseLib.dll)
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Content.CurrentGeneratingRunState.ClearState (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Runs.RunManager]
+│  Method: Void InitializeShared(INetGameService netService, PeerInputSynchronizer inputSynchronizer, Boolean shouldSave, Nullable`1 dailyTime, Int64 startTime, Int64 runTime, Int64 winTime, Int32 numReloads)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Networking.RunManagerPatches.InitializeCustomMessageHandlers (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Runs.RunManager]
+│  Method: SerializableRun OnEnded(Boolean isVictory)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [TeamHandView] TeamHandView.Patches.RunManagerPatches.ClearHandPreviewLockAfterRunEnded (from TeamHandView.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Runs.RunManager]
+│  Method: SerializableRun ToSave(AbstractRoom preFinishedRoom)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+PrepExtendedRunData.ExtendedDataForRun (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Runs.RunState]
+│  Method: RunState FromSerializable(SerializableRun save)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+LoadExtendedRunData.LoadExtendedData (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Managers.ProgressSaveManager]
+│  Method: Void CheckFifteenBossesDefeatedEpoch(Player localPlayer)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Compatibility.UnknownCharacterPatches+SkipBossEpochCheck.SkipIfUnsupported (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Managers.ProgressSaveManager]
+│  Method: Void CheckFifteenElitesDefeatedEpoch(Player localPlayer)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Compatibility.UnknownCharacterPatches+SkipEliteEpochCheck.SkipIfUnsupported (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Managers.ProgressSaveManager]
+│  Method: Void ObtainCharUnlockEpoch(Player localPlayer, Int32 act)
+│
+│  ├─ Prefixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Compatibility.UnknownCharacterPatches+SkipCharUnlockEpoch.SkipIfUnsupported (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.MegaCritSerializerContext]
+│  Method: JsonTypeInfo global::System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver.GetTypeInfo(Type type, JsonSerializerOptions options)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSaveTypes.GetExtraType (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.MegaCritSerializerContext]
+│  Method: JsonPropertyInfo[] SerializableCardPropInit(JsonSerializerOptions options)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+GenericPostfix`2.AdjustPropArray (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.MegaCritSerializerContext]
+│  Method: JsonPropertyInfo[] SerializablePlayerPropInit(JsonSerializerOptions options)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+GenericPostfix`2.AdjustPropArray (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.MegaCritSerializerContext]
+│  Method: JsonPropertyInfo[] SerializablePotionPropInit(JsonSerializerOptions options)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+GenericPostfix`2.AdjustPropArray (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.MegaCritSerializerContext]
+│  Method: JsonPropertyInfo[] SerializableRelicPropInit(JsonSerializerOptions options)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+GenericPostfix`2.AdjustPropArray (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.MegaCritSerializerContext]
+│  Method: JsonPropertyInfo[] SerializableRewardPropInit(JsonSerializerOptions options)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+GenericPostfix`2.AdjustPropArray (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.MegaCritSerializerContext]
+│  Method: JsonPropertyInfo[] SerializableRunPropInit(JsonSerializerOptions options)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+GenericPostfix`2.AdjustPropArray (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Runs.SavedProperties]
+│  Method: Void FillInternal(Object model)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Utils.SavedSpireFieldPatch.PostfixFillInternal (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Runs.SavedProperties]
+│  Method: SavedProperties FromInternal(Object model, ModelId id)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Utils.SavedSpireFieldPatch.PostfixFromInternal (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Runs.SerializableCard]
+│  Method: Void Deserialize(PacketReader reader)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+DeserializeExtendedCardData.ReadExtended (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Runs.SerializableCard]
+│  Method: Void Serialize(PacketWriter writer)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+SerializeExtendedCardData.WriteExtended (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Runs.SerializableEnchantment]
+│  Method: Void Deserialize(PacketReader reader)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+DeserializeExtendedEnchantmentData.ReadExtended (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Runs.SerializableEnchantment]
+│  Method: Void Serialize(PacketWriter writer)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+SerializeExtendedEnchantmentData.WriteExtended (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Runs.SerializablePlayer]
+│  Method: Void Deserialize(PacketReader reader)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+DeserializeExtendedPlayerData.ReadExtended (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Runs.SerializablePlayer]
+│  Method: Void Serialize(PacketWriter writer)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+SerializeExtendedPlayerData.WriteExtended (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Runs.SerializablePotion]
+│  Method: Void Deserialize(PacketReader reader)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+DeserializeExtendedPotionData.ReadExtended (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Runs.SerializablePotion]
+│  Method: Void Serialize(PacketWriter writer)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+SerializeExtendedPotionData.WriteExtended (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Runs.SerializableRelic]
+│  Method: Void Deserialize(PacketReader reader)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+DeserializeExtendedRelicData.ReadExtended (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Runs.SerializableRelic]
+│  Method: Void Serialize(PacketWriter writer)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+SerializeExtendedRelicData.WriteExtended (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Runs.SerializableReward]
+│  Method: Void Deserialize(PacketReader reader)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+DeserializeExtendedRewardData.ReadExtended (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.Runs.SerializableReward]
+│  Method: Void Serialize(PacketWriter writer)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+SerializeExtendedRewardData.WriteExtended (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.SaveManager]
+│  Method: Boolean get_HasMultiplayerRunSave()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Compatibility.UnknownCharacterPatches+IgnoreUnknownCoopRun.SkipUnknownCharacter (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.SaveManager]
+│  Method: Boolean get_HasRunSave()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Compatibility.UnknownCharacterPatches+IgnoreUnknownRun.SkipUnknownCharacter (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.SerializableRun]
+│  Method: SerializableRun Anonymized()
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+CopyExtendedRunData.CopyExtended (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.SerializableRun]
+│  Method: Void Deserialize(PacketReader reader)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+DeserializeExtendedRunData.ReadExtended (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.SerializableRun]
+│  Method: Void Serialize(PacketWriter writer)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Saves.ExtendedSavePatches+SerializeExtendedRunData.WriteExtended (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.SettingsSave]
+│  Method: Void set_VolumeAmbience(Single value)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Utils.SetVolumePatches+AmbienceVol.UpdateVolumes (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.SettingsSave]
+│  Method: Void set_VolumeBgm(Single value)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Utils.SetVolumePatches+MusicVol.UpdateVolumes (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+┌─ [MegaCrit.Sts2.Core.Saves.SettingsSave]
+│  Method: Void set_VolumeMaster(Single value)
+│
+│  ├─ Postfixes (1):
+│  │  ├─ [Priority: 400] [BaseLib] BaseLib.Patches.Utils.SetVolumePatches+MasterVol.UpdateVolumes (from BaseLib.dll)
+└─────────────────────────────────────────────────────────────────
+
+=======================================================
+===                   Summary                      ===
+=======================================================
+Total Patched Methods:  290
+  - Prefix patches:     141
+  - Postfix patches:    146
+  - Transpiler patches: 38
+  - Finalizer patches:  0
+  - Total patches:      325
+=======================================================

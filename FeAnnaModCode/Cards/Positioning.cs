@@ -11,11 +11,12 @@ namespace FeAnnaMod.FeAnnaModCode.Cards;
 /// <summary>
 /// Power. Whenever you gain Vantage, gain 4 Block. Costs 1 when upgraded.
 /// </summary>
-public class Positioning() : FeAnnaModCard(2,
+public class Positioning() : FeAnnaModCard(1,
     CardType.Power, CardRarity.Uncommon,
     TargetType.Self)
 {
     private const int BlockAmount = 4;
+    private const int BlockUpgradedAmount = 6;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(BlockAmount, ValueProp.Unpowered)];
 
@@ -30,6 +31,6 @@ public class Positioning() : FeAnnaModCard(2,
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars.Block.UpgradeValueBy(BlockUpgradedAmount - BlockAmount);
     }
 }

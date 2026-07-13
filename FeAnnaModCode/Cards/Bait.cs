@@ -4,25 +4,26 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Deal 1 damage. Gain 4 (6) Vantage.
+/// Apply 1 (2) Weak. Gain 4 Vantage.
 /// </summary>
 public class Bait() : FeAnnaModCard(1,
-    CardType.Attack, CardRarity.Common,
+    CardType.Skill, CardRarity.Common,
     TargetType.AnyEnemy)
 {
-    private const int DamageAmount = 1;
+    private const int WeakAmount = 1;
+    private const int UpgradedWeakAmount = 2;
     private const int VantageAmount = 4;
-    private const int UpgradedVantageAmount = 6;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(DamageAmount, ValueProp.Move), new IntVar("Vantage", VantageAmount)];
+        [new IntVar("Weak", WeakAmount), new IntVar("Vantage", VantageAmount)];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VantagePower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<WeakPower>(), HoverTipFactory.FromPower<VantagePower>()];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -33,15 +34,12 @@ public class Bait() : FeAnnaModCard(1,
             return;
         }
 
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this).Targeting(play.Target)
-            .WithHitFx("vfx/vfx_attack_slash")
-            .Execute(choiceContext);
-
+        await PowerCmd.Apply<WeakPower>(choiceContext, play.Target, DynamicVars["Weak"].BaseValue, Owner.Creature, this);
         await PowerCmd.Apply<VantagePower>(choiceContext, Owner.Creature, DynamicVars["Vantage"].BaseValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["Vantage"].UpgradeValueBy(UpgradedVantageAmount - VantageAmount);
+        DynamicVars["Weak"].UpgradeValueBy(UpgradedWeakAmount - WeakAmount);
     }
 }

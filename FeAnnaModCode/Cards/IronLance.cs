@@ -14,8 +14,8 @@ public class IronLance() : FeAnnaModCard(1,
     CardType.Attack, CardRarity.Common,
     TargetType.AnyEnemy)
 {
-    private const int DamageAmount = 5;
-    private const int DamageUpgradeAmount = 7;
+    private const int DamageAmount = 7;
+    private const int DamageUpgradeAmount = 8;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(DamageAmount, ValueProp.Move)];
 

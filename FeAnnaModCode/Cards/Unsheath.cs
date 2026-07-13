@@ -8,14 +8,14 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Gain 4 (6) Vantage.
+/// Gain 4 (6) Vantage. This turn, you don't lose Vantage from taking attack damage.
 /// </summary>
 public class Unsheath() : FeAnnaModCard(0,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self)
 {
-    private const int VantageAmount = 2;
-    private const int UpgradedVantageAmount = 3;
+    private const int VantageAmount = 4;
+    private const int UpgradedVantageAmount = 6;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Vantage", VantageAmount)];
 
@@ -26,6 +26,7 @@ public class Unsheath() : FeAnnaModCard(0,
         CardPlay play)
     {
         await PowerCmd.Apply<VantagePower>(choiceContext, Owner.Creature, DynamicVars["Vantage"].BaseValue, Owner.Creature, this);
+        await PowerCmd.Apply<SteadyVantagePower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

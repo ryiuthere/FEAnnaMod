@@ -20,6 +20,10 @@ public class Bullion() : FeAnnaModCard(0,
     private const int BlockUpgradeAmount = 2;
     private const int SellAmount = 1;
 
+    // Not attainable via random generation
+    public override bool CanBeGeneratedInCombat => false;
+    public override bool CanBeGeneratedByModifiers => false;
+    
     // Token: render as a colorless card. Only visual/category; keeps it out of the colorless pool.
     public override CardPoolModel VisualCardPool => ModelDb.CardPool<ColorlessCardPool>();
 

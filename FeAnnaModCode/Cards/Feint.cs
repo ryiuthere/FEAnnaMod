@@ -39,6 +39,9 @@ public class Feint() : FeAnnaModCard(1,
     {
         if (!Owner.Creature.HasPower<PlanPower>())
             await PowerCmd.Apply<PlanPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+
+        // Feint routes itself into the Plan pile (GetResultPileTypeForCardPlay), which is a Plan.
+        await NotifyPlanned(choiceContext, Owner.Creature);
     }
 
     public override async Task OnDrawnFromPlan(PlayerChoiceContext choiceContext)

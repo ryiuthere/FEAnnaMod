@@ -6,6 +6,8 @@ using FeAnnaMod.FeAnnaModCode.Extensions;
 using FeAnnaMod.FeAnnaModCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 
@@ -62,17 +64,28 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
     /// Plan: move <paramref name="card"/> to the bottom of the owner's Plan pile. Ensures PlanPower
     /// is active so the card is drawn back (cost reduced by 1 until played) at the start of a turn.
     /// </summary>
-    protected async Task Plan(PlayerChoiceContext choiceContext, CardModel card)
+    protected Task Plan(PlayerChoiceContext choiceContext, CardModel card) =>
+        CombatState is null ? Task.CompletedTask : PlanForPlayer(choiceContext, Owner, card, this);
+
+    /// <summary>
+    /// Plan <paramref name="card"/> (which must belong to <paramref name="player"/>) onto the bottom
+    /// of that player's Plan pile. Ensures their PlanPower is active and fires the planned trigger.
+    /// Used both for the caster (via <see cref="Plan"/>) and for allies (e.g. Profit Share).
+    /// </summary>
+    public static async Task PlanForPlayer(PlayerChoiceContext choiceContext, Player player, CardModel card, CardModel? source)
     {
-        if (CombatState is null)
-            return;
+        if (!player.Creature.HasPower<PlanPower>())
+            await PowerCmd.Apply<PlanPower>(choiceContext, player.Creature, 1, player.Creature, source);
 
-        if (!Owner.Creature.HasPower<PlanPower>())
-            await PowerCmd.Apply<PlanPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
-
-        // Briefly show the card before it settles into the Plan pile.
-        var result = await CardPileCmd.Add(card, PlanPile.Plan, CardPilePosition.Bottom);
+        // Only a discard-pile source needs Add's move animation skipped (it otherwise flies off to a
+        // default top-left anchor); PreviewCardPileAdd then does the single "show at center, then
+        // settle into the Plan pile" flourish. For a hand source, keep the normal move -- skipping it
+        // there leaves a ghost copy of the card in hand until the next action.
+        var fromDiscard = PileType.Discard.GetPile(player)?.Cards.Contains(card) ?? false;
+        var result = await CardPileCmd.Add(card, PlanPile.Plan, CardPilePosition.Bottom, source, skipVisuals: fromDiscard);
         CardCmd.PreviewCardPileAdd(result);
+
+        await NotifyPlanned(choiceContext, player.Creature);
     }
 
     /// <summary>
@@ -89,6 +102,20 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
 
         var result = await CardPileCmd.AddGeneratedCardToCombat(card, PlanPile.Plan, Owner, CardPilePosition.Bottom);
         CardCmd.PreviewCardPileAdd(result);
+
+        await NotifyPlanned(choiceContext, Owner.Creature);
+    }
+
+    /// <summary>
+    /// Fire the "a card was Planned" trigger for the owner. Currently: Keikaku grants Vantage. Called
+    /// from every place a card enters the Plan pile (<see cref="Plan"/>, <see cref="PlanGenerated"/>,
+    /// Feint's self-route, and PlanNextAttackPower's play routing).
+    /// </summary>
+    public static async Task NotifyPlanned(PlayerChoiceContext choiceContext, Creature owner)
+    {
+        var keikaku = owner.GetPowerAmount<KeikakuPower>();
+        if (keikaku > 0)
+            await PowerCmd.Apply<VantagePower>(choiceContext, owner, keikaku, owner, null);
     }
 
     /// <summary>
@@ -125,8 +152,19 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
         }
 
         if (card is FeAnnaModCard planned)
+        {
+            planned._planPullRound = planned.CombatState?.RoundNumber ?? -1;
             await planned.OnDrawnFromPlan(choiceContext);
+        }
     }
+
+    // RoundNumber this card was last pulled out of the Plan pile; -1 if never. Player acts once per
+    // round, so "same round" == "this turn", and it can't leak across turns if the card is pulled,
+    // left unplayed, then re-drawn normally next turn.
+    private int _planPullRound = -1;
+
+    /// <summary>True if this card was drawn out of the Plan pile during the current turn.</summary>
+    public bool WasPlannedThisTurn => CombatState is not null && _planPullRound == CombatState.RoundNumber;
 
     /// <summary>
     /// Called when this card is drawn out of the Plan pile (by PlanPower or an effect). Default: nothing.
