@@ -10,20 +10,19 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Plan 1 (2) cards from your hand. Gain 1 Energy. Exhaust.
+/// Plan 1 card from your hand. Gain 1 (2) Energy.
 /// </summary>
 public class Galeforce() : FeAnnaModCard(0,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self)
 {
     private const int PlanCount = 1;
-    private const int UpgradedPlanCount = 2;
     private const int Energy = 1;
+    private const int UpgradedEnergy = 2;
 
     // "Draw" is the plan count (referenced as !Draw! in the loc).
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Draw", PlanCount)];
-
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new IntVar("Draw", PlanCount), new IntVar("Energy", Energy)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(FeAnnaModKeywords.Plan)];
 
@@ -44,11 +43,11 @@ public class Galeforce() : FeAnnaModCard(0,
         foreach (var card in chosen.ToList())
             await Plan(choiceContext, card);
 
-        await PlayerCmd.GainEnergy(Energy, Owner);
+        await PlayerCmd.GainEnergy(DynamicVars["Energy"].BaseValue, Owner);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["Draw"].UpgradeValueBy(UpgradedPlanCount - PlanCount);
+        DynamicVars["Energy"].UpgradeValueBy(UpgradedEnergy - Energy);
     }
 }

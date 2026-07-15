@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Deal 9 (13) damage. Plan (this card goes to the bottom of your Plan pile instead of the discard).
+/// Deal 9 (12) damage. If the target intends to attack, deal 5 more. Plan (routed into the Plan pile).
 /// </summary>
 public class CarefulStrike() : FeAnnaModCard(2,
     CardType.Attack, CardRarity.Common,
@@ -18,13 +18,15 @@ public class CarefulStrike() : FeAnnaModCard(2,
 {
     private const int DamageAmount = 9;
     private const int UpgradedDamageAmount = 12;
+    private const int BonusDamage = 5;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(DamageAmount, ValueProp.Move)];
-
-    // Plan: after being played, this card is routed into the Plan pile (bottom) rather than the discard.
-    protected override PileType GetResultPileTypeForCardPlay() => PlanPile.Plan;
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DamageVar(DamageAmount, ValueProp.Move), new IntVar("Bonus", BonusDamage)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(FeAnnaModKeywords.Plan)];
+
+    // Plan: after being played, this card is routed into the Plan pile (bottom) rather than discard.
+    protected override PileType GetResultPileTypeForCardPlay() => PlanPile.Plan;
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -35,13 +37,21 @@ public class CarefulStrike() : FeAnnaModCard(2,
             return;
         }
 
+        var intendsToAttack = play.Target.Monster?.IntendsToAttack ?? false;
+
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this).Targeting(play.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
 
-        // Ensure the Plan draw effect is active so this card is drawn back next turn.
+        if (intendsToAttack)
+            await DamageCmd.Attack(DynamicVars["Bonus"].BaseValue).FromCard(this).Targeting(play.Target)
+                .WithHitFx("vfx/vfx_attack_slash")
+                .Execute(choiceContext);
+
+        // Routing self into the Plan pile is a Plan; ensure PlanPower and fire the trigger (Keikaku, etc.).
         if (!Owner.Creature.HasPower<PlanPower>())
             await PowerCmd.Apply<PlanPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+        await NotifyPlanned(choiceContext, Owner.Creature);
     }
 
     protected override void OnUpgrade()

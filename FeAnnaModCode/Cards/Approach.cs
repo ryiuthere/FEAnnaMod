@@ -11,15 +11,15 @@ using MegaCrit.Sts2.Core.Models;
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Gain 1 Energy. Draw 1 (2) cards. Plan a card in your hand. Exhaust.
+/// Gain 1 Energy. Draw 2 (3) cards. Plan a card in your hand. Exhaust.
 /// </summary>
 public class Approach() : FeAnnaModCard(0,
     CardType.Skill, CardRarity.Rare,
     TargetType.None)
 {
     private const int EnergyAmount = 1;
-    private const int DrawAmount = 1;
-    private const int UpgradedDrawAmount = 2;
+    private const int DrawAmount = 2;
+    private const int UpgradedDrawAmount = 3;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new IntVar("Energy", EnergyAmount), new IntVar("Draw", DrawAmount)];

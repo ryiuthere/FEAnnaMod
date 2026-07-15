@@ -1,32 +1,30 @@
 using FeAnnaMod.FeAnnaModCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 
 namespace FeAnnaMod.FeAnnaModCode.Relics;
 
 /// <summary>
-/// Wallet (starting relic): at the start of combat, lose 2 Gold and gain 2 Pocket Change.
+/// Wallet (starting relic): whenever you spend Energy, gain that much Pocket Change.
 /// </summary>
 public class WalletRelic : FeAnnaModRelic
 {
-    private const int GoldAmount = 2;
-    private const int PocketChangeAmount = 2;
-
     public override RelicRarity Rarity => RelicRarity.Starter;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new GoldVar(GoldAmount), new IntVar("PocketChange", PocketChangeAmount)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<PocketChangePower>()];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<PocketChangePower>(), HoverTipFactory.FromPower<OverEncumberedPower>()];
-
-    public override async Task BeforeCombatStart()
+    public override async Task AfterEnergySpent(CardModel card, int amount)
     {
-        Flash();
-        await PlayerCmd.LoseGold(2, Owner);
-        await PowerCmd.Apply<PocketChangePower>(new ThrowingPlayerChoiceContext(), Owner.Creature, 2, null, null);
+        if (amount > 0 && card.Owner == Owner)
+        {
+            Flash();
+            await PowerCmd.Apply<PocketChangePower>(new ThrowingPlayerChoiceContext(), Owner.Creature, amount, null, null);
+        }
+
+        await base.AfterEnergySpent(card, amount);
     }
 }

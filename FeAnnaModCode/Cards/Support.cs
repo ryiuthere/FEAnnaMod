@@ -1,4 +1,3 @@
-using FeAnnaMod.FeAnnaModCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -8,7 +7,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Draw 2 (3) cards. Gain 2 Vantage.
+/// Draw 2 (3) cards. Draw 1 card from your Plan pile.
 /// </summary>
 public class Support() : FeAnnaModCard(1,
     CardType.Skill, CardRarity.Uncommon,
@@ -16,12 +15,11 @@ public class Support() : FeAnnaModCard(1,
 {
     private const int DrawAmount = 2;
     private const int UpgradedDrawAmount = 3;
-    private const int VantageAmount = 2;
+    private const int PlanDraw = 1;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new IntVar("Draw", DrawAmount), new IntVar("Vantage", VantageAmount)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Draw", DrawAmount)];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VantagePower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(FeAnnaModKeywords.Plan)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -33,7 +31,7 @@ public class Support() : FeAnnaModCard(1,
         }
 
         await CardPileCmd.Draw(choiceContext, DynamicVars["Draw"].BaseValue, Owner);
-        await PowerCmd.Apply<VantagePower>(choiceContext, Owner.Creature, DynamicVars["Vantage"].BaseValue, Owner.Creature, this);
+        await DrawPlanned(choiceContext, PlanDraw);
     }
 
     protected override void OnUpgrade()

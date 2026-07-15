@@ -1,34 +1,26 @@
+using FeAnnaMod.FeAnnaModCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Deal 14 damage. Spendthrift 1: Apply 1 (2) Weak.
+/// Deal 4 (7) damage. Deal additional damage equal to your Pocket Change.
 /// </summary>
 public class Spear() : FeAnnaModCard(2,
     CardType.Attack, CardRarity.Basic,
     TargetType.AnyEnemy)
 {
-    private const int DamageAmount = 9;
-    private const int SpendthriftAmount = 1;
-    private const int WeakAmount = 1;
-    private const int UpgradedWeakAmount = 2;
+    private const int DamageAmount = 4;
+    private const int UpgradedDamageAmount = 7;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-    [
-        new DamageVar(DamageAmount, ValueProp.Move),
-        new IntVar("Spendthrift", SpendthriftAmount),
-        new IntVar("Weak", WeakAmount)
-    ];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(DamageAmount, ValueProp.Move)];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromKeyword(FeAnnaModKeywords.Spendthrift), HoverTipFactory.FromPower<WeakPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<PocketChangePower>()];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -39,16 +31,14 @@ public class Spear() : FeAnnaModCard(2,
             return;
         }
 
-        await CreatureCmd.TriggerAnim(Owner.Creature, "attack", Owner.Character.CastAnimDelay);
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this).Targeting(play.Target).Execute(choiceContext);
+        var damage = DynamicVars.Damage.BaseValue + PocketChange;
 
-        // Spendthrift 1: with at least 1 Bullion, weaken the target.
-        if (HasSpendthrift(SpendthriftAmount))
-            await PowerCmd.Apply<WeakPower>(choiceContext, play.Target, DynamicVars["Weak"].BaseValue, Owner.Creature, this);
+        await CreatureCmd.TriggerAnim(Owner.Creature, "attack", Owner.Character.CastAnimDelay);
+        await DamageCmd.Attack(damage).FromCard(this).Targeting(play.Target).Execute(choiceContext);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["Weak"].UpgradeValueBy(UpgradedWeakAmount - WeakAmount);
+        DynamicVars.Damage.UpgradeValueBy(UpgradedDamageAmount - DamageAmount);
     }
 }

@@ -1,5 +1,5 @@
 {
   "FEANNAMOD-WALLET_RELIC.title": "Wallet",
-  "FEANNAMOD-WALLET_RELIC.description": "#At the start of combat, lose !Gold! *Gold and gain !PocketChange! Pocket Change.",
+  "FEANNAMOD-WALLET_RELIC.description": "#Whenever you spend *Energy, gain that much Pocket Change.",
   "FEANNAMOD-WALLET_RELIC.flavor": "Coins in, coins out."
 }

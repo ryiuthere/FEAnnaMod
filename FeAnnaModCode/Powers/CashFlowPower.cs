@@ -1,35 +1,32 @@
 using System.Linq;
-using FeAnnaMod.FeAnnaModCode.Cards;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models;
 
 namespace FeAnnaMod.FeAnnaModCode.Powers;
 
 /// <summary>
-/// Cash Flow (buff, this turn): whenever the owner plays a Bullion, draw a card. Wears off at the
-/// end of the owner's turn.
+/// Cash Flow (buff, this turn): whenever one of the owner's cards is exhausted, draw {Amount} cards.
+/// Wears off at the end of the owner's turn.
 /// </summary>
 public class CashFlowPower : FeAnnaModPower
 {
     public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Single;
+    public override PowerStackType StackType => PowerStackType.Counter;
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Bullion>()];
-
-    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
     {
-        if (cardPlay.Card is Bullion && cardPlay.Card.Owner.Creature == Owner && Owner.Player is { } player)
+        if (card.Owner?.Creature == Owner && Owner.Player is { } player && Amount > 0)
         {
             Flash();
-            await CardPileCmd.Draw(choiceContext, 1, player);
+            await CardPileCmd.Draw(choiceContext, Amount, player);
         }
 
-        await base.AfterCardPlayed(choiceContext, cardPlay);
+        await base.AfterCardExhausted(choiceContext, card, causedByEthereal);
     }
 
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)

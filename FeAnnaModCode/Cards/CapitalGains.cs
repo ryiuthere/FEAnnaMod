@@ -9,7 +9,7 @@ namespace FeAnnaMod.FeAnnaModCode.Cards;
 /// <summary>
 /// Power. Whenever you play a Planned card, gain 1 Pocket Change. Costs 1 when upgraded.
 /// </summary>
-public class CapitalGains() : FeAnnaModCard(2,
+public class CapitalGains() : FeAnnaModCard(1,
     CardType.Power, CardRarity.Common,
     TargetType.Self)
 {

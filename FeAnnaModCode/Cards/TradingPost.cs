@@ -5,28 +5,22 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Multiplayer only. Spend 1 (lose 1 Pocket Change). You and the targeted ally each pick a card in
-/// hand and swap them. Costs 0 when upgraded. Only playable if you have at least 1 Pocket Change.
+/// Multiplayer only. Select a card in your hand. Put both that card and this card into the targeted
+/// ally's hand. Retain when upgraded.
+///
+/// The only selection is from the caster's own hand (always a local choice), so this avoids the
+/// cross-player selection soft lock. The two cards are moved by reassigning owner + adding to the
+/// ally's hand -- no prompt is forced on the ally.
 /// </summary>
 public class TradingPost() : FeAnnaModCard(1,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.AnyAlly)
 {
-    private const int SpendAmount = 1;
-
     public override CardMultiplayerConstraint MultiplayerConstraint => CardMultiplayerConstraint.MultiplayerOnly;
-
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Spend", SpendAmount)];
-
-    // Spend gates playability: unplayable unless the owner has enough Pocket Change.
-    protected override bool IsPlayable => CanSpend(SpendAmount);
-
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(FeAnnaModKeywords.Spend)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -37,42 +31,34 @@ public class TradingPost() : FeAnnaModCard(1,
             return;
         }
 
-        await Spend(choiceContext, DynamicVars["Spend"].BaseValue);
-
-        // The caster picks the swap partner by targeting an ally (AnyAlly). Guard against self / no player.
+        // The caster targets the recipient ally. Guard against self / no player.
         var ally = play.Target?.Player;
         if (ally is null || play.Target == Owner.Creature)
             return;
 
-        var casterHand = PileType.Hand.GetPile(Owner).Cards.Where(c => c != this).ToList();
-        var allyHand = PileType.Hand.GetPile(ally).Cards.ToList();
-        if (casterHand.Count == 0 || allyHand.Count == 0)
+        var giveable = PileType.Hand.GetPile(Owner).Cards.Where(c => c != this).ToList();
+        if (giveable.Count == 0)
             return;
 
-        var prompt = new LocString("card_selection", "TO_SWAP");
-
-        // Sequential: caster picks, then the ally picks. Nothing is moved yet, so neither selected
-        // card can appear in the other player's hand while they are still choosing.
-        var casterCard = (await CardSelectCmd.FromHand(
-            context: choiceContext, player: Owner, prefs: new CardSelectorPrefs(prompt, 1),
+        var chosen = (await CardSelectCmd.FromHand(
+            context: choiceContext, player: Owner,
+            prefs: new CardSelectorPrefs(new LocString("card_selection", "TO_GIVE"), 1),
             filter: null, source: this)).FirstOrDefault();
-        var allyCard = (await CardSelectCmd.FromHand(
-            context: choiceContext, player: ally, prefs: new CardSelectorPrefs(prompt, 1),
-            filter: null, source: this)).FirstOrDefault();
-
-        if (casterCard is null || allyCard is null)
+        if (chosen is null)
             return;
 
-        // Cross-swap: reassign owner, then move each card into the new owner's hand.
-        casterCard.Owner = ally;
-        await CardPileCmd.Add(casterCard, PileType.Hand, CardPilePosition.Top, this, false);
+        // Hand the selected card to the ally.
+        chosen.Owner = ally;
+        await CardPileCmd.Add(chosen, PileType.Hand, CardPilePosition.Top, this, false);
 
-        allyCard.Owner = Owner;
-        await CardPileCmd.Add(allyCard, PileType.Hand, CardPilePosition.Top, this, false);
+        // Hand this card to the ally too. Moving it out of the Play pile here means the post-play
+        // routing (which only fires while the card is still in Play) is skipped -- no double move.
+        Owner = ally;
+        await CardPileCmd.Add(this, PileType.Hand, CardPilePosition.Top, this, false);
     }
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        AddKeyword(CardKeyword.Retain);
     }
 }

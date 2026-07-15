@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Deal 9 (11) damage. Gain 6 (8) Vantage.
+/// Deal 10 (12) damage. Gain 10 (12) Vantage.
 /// </summary>
 public class BraveLance() : FeAnnaModCard(2,
     CardType.Attack, CardRarity.Rare,

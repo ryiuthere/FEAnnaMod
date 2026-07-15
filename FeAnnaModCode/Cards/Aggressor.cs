@@ -36,7 +36,5 @@ public class Aggressor() : FeAnnaModCard(1,
         var added = current * (multiplier - 1);
         if (added > 0)
             await PowerCmd.Apply<VantagePower>(choiceContext, Owner.Creature, added, Owner.Creature, this);
-
-        await PowerCmd.Apply<VulnerablePower>(choiceContext, Owner.Creature, DynamicVars["Vulnerable"].BaseValue, Owner.Creature, this);
     }
 }

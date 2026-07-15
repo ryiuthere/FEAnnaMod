@@ -8,20 +8,22 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Spend 1 (lose 1 Pocket Change). Gain 6 (9) Block. Add 2 Bullion to your hand.
-/// Only playable if you have at least 1 Pocket Change.
+/// Spend 3 (lose 1 Pocket Change). Gain 5 Block 3 times.
+/// Only playable if you have at least 3 Pocket Change.
 /// </summary>
 public class Invest() : FeAnnaModCard(2,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.None)
 {
-    private const int SpendAmount = 1;
-    private const int BlockAmount = 6;
-    private const int UpgradedBlockAmount = 9;
-    private const int BullionCount = 2;
+    private const int SpendAmount = 3;
+    private const int BlockAmount = 5;
+    private const int BlockMultiplier = 3;
+    private const int UpgradedBlockAmount = 6;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new IntVar("Spend", SpendAmount), new BlockVar(BlockAmount, ValueProp.Move), new IntVar("Bullion", BullionCount)];
+        [new IntVar("Spend", SpendAmount), 
+            new BlockVar(BlockAmount, ValueProp.Move),
+            new IntVar("BlockMultiplier", BlockMultiplier)];
 
     // Spend gates playability: unplayable unless the owner has enough Pocket Change.
     protected override bool IsPlayable => CanSpend(SpendAmount);
@@ -39,13 +41,11 @@ public class Invest() : FeAnnaModCard(2,
         }
 
         await Spend(choiceContext, DynamicVars["Spend"].BaseValue);
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        
 
-        var count = (int)DynamicVars["Bullion"].BaseValue;
-        for (var i = 0; i < count; i++)
+        for (var i = 0; i < BlockMultiplier; i++)
         {
-            var bullion = CombatState.CreateCard<Bullion>(Owner);
-            await CardPileCmd.AddGeneratedCardToCombat(bullion, PileType.Hand, Owner, CardPilePosition.Top);
+            await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
         }
     }
 

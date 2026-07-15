@@ -4,24 +4,22 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
-using MegaCrit.Sts2.Core.ValueProps;
 
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Spend 1 (lose 1 Pocket Change). Deal 12 (15) damage. The next card you play is played an
-/// additional time. Only playable if you have at least 1 Pocket Change.
+/// Spend 5 (lose 5 Pocket Change). The next card (two cards when upgraded) you play is played an
+/// additional time. Only playable if you have at least 5 Pocket Change.
 /// </summary>
-public class PayUpFront() : FeAnnaModCard(2,
-    CardType.Attack, CardRarity.Uncommon,
-    TargetType.AnyEnemy)
+public class PayUpFront() : FeAnnaModCard(1,
+    CardType.Skill, CardRarity.Uncommon,
+    TargetType.Self)
 {
-    private const int SpendAmount = 2;
-    private const int DamageAmount = 7;
-    private const int UpgradeSpendAmount = 1;
+    private const int SpendAmount = 5;
+    private const int DuplicateCount = 1;
+    private const int UpgradedDuplicateCount = 2;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new IntVar("Spend", SpendAmount), new DamageVar(DamageAmount, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Spend", SpendAmount)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromKeyword(FeAnnaModKeywords.Spend), HoverTipFactory.FromPower<DuplicationPower>()];
@@ -33,22 +31,9 @@ public class PayUpFront() : FeAnnaModCard(2,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        if (play.Target is null)
-        {
-            return;
-        }
-
         await Spend(choiceContext, DynamicVars["Spend"].BaseValue);
 
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this).Targeting(play.Target)
-            .WithHitFx("vfx/vfx_attack_slash")
-            .Execute(choiceContext);
-
-        await PowerCmd.Apply<DuplicationPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
-    }
-
-    protected override void OnUpgrade()
-    {
-        DynamicVars["Spend"].UpgradeValueBy(-UpgradeSpendAmount);
+        var count = IsUpgraded ? UpgradedDuplicateCount : DuplicateCount;
+        await PowerCmd.Apply<DuplicationPower>(choiceContext, Owner.Creature, count, Owner.Creature, this);
     }
 }

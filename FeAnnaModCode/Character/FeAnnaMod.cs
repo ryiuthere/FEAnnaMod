@@ -31,7 +31,7 @@ public class FeAnnaMod : PlaceholderCharacterModel
 		ModelDb.Card<DefendMerchant>(),
 		ModelDb.Card<DefendMerchant>(),
 		ModelDb.Card<Spear>(),
-		ModelDb.Card<Exchange>()
+		ModelDb.Card<CoinPurse>()
 	];
 
 	public override IReadOnlyList<RelicModel> StartingRelics =>

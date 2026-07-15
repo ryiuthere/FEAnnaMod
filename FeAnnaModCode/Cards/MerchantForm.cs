@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Power. At the start of your turn, gain 2 Bullion. You no longer gain Over-Encumbered.
+/// Power. At the start of your turn, gain 2 Bullion.
 /// Costs 2 when upgraded.
 /// </summary>
 public class MerchantForm() : FeAnnaModCard(3,
