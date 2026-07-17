@@ -50,7 +50,10 @@ public class ColdHardCashPower : FeAnnaModPower
 
             var pay = Math.Min(cost, Owner.GetPowerAmount<PocketChangePower>());
             if (pay > 0)
+            {
                 await PowerCmd.Apply<PocketChangePower>(choiceContext, Owner, -pay, Owner, null);
+                await PowerCmd.Apply<SpendTrackerPower>(choiceContext, Owner, 1, Owner, null);
+            }
         }
 
         await base.AfterCardPlayed(choiceContext, cardPlay);

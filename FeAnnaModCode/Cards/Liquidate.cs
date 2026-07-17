@@ -11,18 +11,18 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Spend all your Pocket Change. Deal damage equal to the amount spent. Costs 0 when upgraded.
-/// Damage previews live (Body Slam style): !Damage! = the owner's current Pocket Change.
+/// Spend all your Pocket Change. Deal damage equal to double the amount spent. Costs 0 when upgraded.
+/// Damage previews live (Body Slam style): !CalculatedDamage! = 2 x the owner's current Pocket Change.
 /// </summary>
 public class Liquidate() : FeAnnaModCard(1,
     CardType.Attack, CardRarity.Uncommon,
     TargetType.AnyEnemy)
 {
-    // Calculated damage = current Pocket Change (mirrors Body Slam's Block scaling).
+    // Calculated damage = 2 x current Pocket Change (mirrors Body Slam's Block scaling).
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new CalculationBaseVar(0m),
-        new ExtraDamageVar(1m),
+        new ExtraDamageVar(2m),
         new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
             (CardModel card, Creature? _) => card.Owner.Creature.GetPowerAmount<PocketChangePower>())
     ];

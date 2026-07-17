@@ -56,9 +56,17 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
     /// <summary>Spend X: true if the owner has at least <paramref name="x"/> Pocket Change to spend.</summary>
     protected bool CanSpend(int x) => PocketChange >= x;
 
-    /// <summary>Spend X: lose X Pocket Change.</summary>
-    protected Task Spend(PlayerChoiceContext choiceContext, decimal x) =>
-        PowerCmd.Apply<PocketChangePower>(choiceContext, Owner.Creature, -x, Owner.Creature, this);
+    /// <summary>Spend X: lose X Pocket Change, and record one Spend event for this turn.</summary>
+    protected async Task Spend(PlayerChoiceContext choiceContext, decimal x)
+    {
+        await PowerCmd.Apply<PocketChangePower>(choiceContext, Owner.Creature, -x, Owner.Creature, this);
+        if (x > 0)
+            await PowerCmd.Apply<SpendTrackerPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+    }
+
+    /// <summary>Number of times the owner has spent Pocket Change this turn (one per Spend event). 0 outside combat.</summary>
+    protected int SpendsThisTurn =>
+        CombatState is null ? 0 : Owner.Creature.GetPowerAmount<SpendTrackerPower>();
 
     /// <summary>
     /// Plan: move <paramref name="card"/> to the bottom of the owner's Plan pile. Ensures PlanPower
@@ -143,13 +151,6 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
     {
         await CardPileCmd.Add(card, PileType.Hand, CardPilePosition.Bottom);
         card.EnergyCost.AddUntilPlayed(-1);
-
-        // Meeting Room: upgrade the card as it is drawn (before its drawn-from-Plan effect runs).
-        if (card.IsUpgradable && card.Owner.Creature.HasPower<MeetingRoomPower>())
-        {
-            card.UpgradeInternal();
-            card.FinalizeUpgradeInternal();
-        }
 
         if (card is FeAnnaModCard planned)
         {

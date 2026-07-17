@@ -8,25 +8,18 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Ethereal. Spend 1 (lose 1 Pocket Change). Gain 6 Vantage. Spendthrift 1: gain 3 more. Loses
-/// Ethereal when upgraded. Only playable if you have at least 1 Pocket Change.
+/// Ethereal. Spend 2 (lose 2 Pocket Change). Gain 8 Vantage. Loses Ethereal when upgraded.
+/// Only playable if you have at least 2 Pocket Change.
 /// </summary>
 public class HiredHands() : FeAnnaModCard(1,
     CardType.Skill, CardRarity.Common,
     TargetType.Self)
 {
-    private const int SpendAmount = 1;
-    private const int VantageAmount = 6;
-    private const int SpendthriftAmount = 1;
-    private const int BonusAmount = 3;
+    private const int SpendAmount = 2;
+    private const int VantageAmount = 8;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-    [
-        new IntVar("Spend", SpendAmount),
-        new IntVar("Vantage", VantageAmount),
-        new IntVar("Spendthrift", SpendthriftAmount),
-        new IntVar("Bonus", BonusAmount),
-    ];
+        [new IntVar("Spend", SpendAmount), new IntVar("Vantage", VantageAmount)];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal];
 
@@ -34,11 +27,7 @@ public class HiredHands() : FeAnnaModCard(1,
     protected override bool IsPlayable => CanSpend(SpendAmount);
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-    [
-        HoverTipFactory.FromKeyword(FeAnnaModKeywords.Spend),
-        HoverTipFactory.FromKeyword(FeAnnaModKeywords.Spendthrift),
-        HoverTipFactory.FromPower<VantagePower>(),
-    ];
+        [HoverTipFactory.FromKeyword(FeAnnaModKeywords.Spend), HoverTipFactory.FromPower<VantagePower>()];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
@@ -50,12 +39,7 @@ public class HiredHands() : FeAnnaModCard(1,
         }
 
         await Spend(choiceContext, DynamicVars["Spend"].BaseValue);
-
-        var vantage = DynamicVars["Vantage"].BaseValue;
-        if (HasSpendthrift(SpendthriftAmount))
-            vantage += DynamicVars["Bonus"].BaseValue;
-
-        await PowerCmd.Apply<VantagePower>(choiceContext, Owner.Creature, vantage, Owner.Creature, this);
+        await PowerCmd.Apply<VantagePower>(choiceContext, Owner.Creature, DynamicVars["Vantage"].BaseValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

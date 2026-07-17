@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Plan 1 (2) cards from your hand. Draw 1 card from your Plan pile.
+/// Plan 1 (2) cards from your hand. Draw 2 cards from your Plan pile.
 /// </summary>
 public class Expedite() : FeAnnaModCard(0,
     CardType.Skill, CardRarity.Uncommon,
@@ -19,7 +19,7 @@ public class Expedite() : FeAnnaModCard(0,
 {
     private const int PlanCount = 1;
     private const int UpgradedPlanCount = 2;
-    private const int DrawFromPlan = 1;
+    private const int DrawFromPlan = 2;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Draw", PlanCount)];
 

@@ -20,6 +20,7 @@ public class ShoppingSpreePower : FeAnnaModPower
         {
             Flash();
             await PowerCmd.Apply<PocketChangePower>(choiceContext, Owner, -Amount, Owner, null);
+            await PowerCmd.Apply<SpendTrackerPower>(choiceContext, Owner, 1, Owner, null);
             await CardPileCmd.Draw(choiceContext, Amount, player);
         }
 
