@@ -1,9 +1,9 @@
-﻿using System.Runtime.CompilerServices;
-using BaseLib.Abstracts;
+﻿using BaseLib.Abstracts;
 using BaseLib.Extensions;
 using BaseLib.Utils;
 using FeAnnaMod.FeAnnaModCode.Character;
 using FeAnnaMod.FeAnnaModCode.Extensions;
+using FeAnnaMod.FeAnnaModCode.Modifiers;
 using FeAnnaMod.FeAnnaModCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -61,18 +61,19 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
         CombatState is null ? 0 : Owner.Creature.GetPowerAmount<SpendTrackerPower>();
 
     /// <summary>
-    /// Plan: move <paramref name="card"/> to the bottom of the owner's Plan pile. Ensures PlanPower
-    /// is active so the card is drawn back (cost reduced by 1 until played) at the start of a turn.
+    /// Plan X: move <paramref name="card"/> to the bottom of the owner's Plan pile and add Plan X to it
+    /// (costs X less until played, see <see cref="PlanModifier"/>). Ensures PlanPower is active so the
+    /// card is drawn back at the start of a turn.
     /// </summary>
-    protected Task Plan(PlayerChoiceContext choiceContext, CardModel card) =>
-        CombatState is null ? Task.CompletedTask : PlanForPlayer(choiceContext, Owner, card, this);
+    protected Task Plan(PlayerChoiceContext choiceContext, CardModel card, int amount = 1) =>
+        CombatState is null ? Task.CompletedTask : PlanForPlayer(choiceContext, Owner, card, this, amount);
 
     /// <summary>
     /// Plan <paramref name="card"/> (which must belong to <paramref name="player"/>) onto the bottom
     /// of that player's Plan pile. Ensures their PlanPower is active and fires the planned trigger.
     /// Used both for the caster (via <see cref="Plan"/>) and for allies (e.g. Profit Share).
     /// </summary>
-    public static async Task PlanForPlayer(PlayerChoiceContext choiceContext, Player player, CardModel card, CardModel? source)
+    public static async Task PlanForPlayer(PlayerChoiceContext choiceContext, Player player, CardModel card, CardModel? source, int amount = 1)
     {
         if (!player.Creature.HasPower<PlanPower>())
             await PowerCmd.Apply<PlanPower>(choiceContext, player.Creature, 1, player.Creature, source);
@@ -83,6 +84,7 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
         // there leaves a ghost copy of the card in hand until the next action.
         var fromDiscard = PileType.Discard.GetPile(player)?.Cards.Contains(card) ?? false;
         var result = await CardPileCmd.Add(card, PlanPile.Plan, CardPilePosition.Bottom, source, skipVisuals: fromDiscard);
+        PlanModifier.Add(card, amount);
         CardCmd.PreviewCardPileAdd(result);
 
         await NotifyPlanned(choiceContext, player.Creature);
@@ -92,7 +94,7 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
     /// Plan a freshly generated card (one not yet in any pile) onto the bottom of the Plan pile,
     /// with the same center preview and PlanPower activation as <see cref="Plan"/>.
     /// </summary>
-    protected async Task PlanGenerated(PlayerChoiceContext choiceContext, CardModel card)
+    protected async Task PlanGenerated(PlayerChoiceContext choiceContext, CardModel card, int amount = 1)
     {
         if (CombatState is null)
             return;
@@ -101,6 +103,7 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
             await PowerCmd.Apply<PlanPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
 
         var result = await CardPileCmd.AddGeneratedCardToCombat(card, PlanPile.Plan, Owner, CardPilePosition.Bottom);
+        PlanModifier.Add(card, amount);
         CardCmd.PreviewCardPileAdd(result);
 
         await NotifyPlanned(choiceContext, Owner.Creature);
@@ -120,7 +123,7 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
 
     /// <summary>
     /// Draw up to <paramref name="count"/> cards from the top of the owner's Plan pile into hand,
-    /// each with its cost reduced by 1 until played, firing <see cref="OnDrawnFromPlan"/> per card.
+    /// firing <see cref="OnDrawnFromPlan"/> per card.
     /// </summary>
     protected async Task DrawPlanned(PlayerChoiceContext choiceContext, int count)
     {
@@ -136,14 +139,13 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
     }
 
     /// <summary>
-    /// Move a single card out of the Plan pile into hand (cost -1 until played) and fire its
+    /// Move a single card out of the Plan pile into hand (discounted by its Plan) and fire its
     /// <see cref="OnDrawnFromPlan"/> hook. Shared by cards and by PlanPower's turn-start draw.
     /// </summary>
     public static async Task PullFromPlan(PlayerChoiceContext choiceContext, CardModel card)
     {
         await CardPileCmd.Add(card, PileType.Hand, CardPilePosition.Bottom);
-        card.EnergyCost.AddUntilPlayed(-1);
-        PlanDiscounted.AddOrUpdate(card, card);
+        PlanModifier.ApplyDiscount(card);
 
         if (card is FeAnnaModCard planned)
         {
@@ -151,13 +153,6 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
             await planned.OnDrawnFromPlan(choiceContext);
         }
     }
-
-    // Cards drawn from a Plan pile and not played since, i.e. still carrying the "until played" discount.
-    // Kept outside the card so base-game and other mods' cards are tracked too; weak keys don't leak.
-    private static readonly ConditionalWeakTable<CardModel, object> PlanDiscounted = new();
-
-    /// <summary>Clear the card's Plan-discount mark. True if it was marked.</summary>
-    public static bool ConsumePlanDiscount(CardModel card) => PlanDiscounted.Remove(card);
 
     // RoundNumber this card was last pulled out of the Plan pile; -1 if never. Player acts once per
     // round, so "same round" == "this turn", and it can't leak across turns if the card is pulled,

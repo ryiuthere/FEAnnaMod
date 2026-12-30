@@ -1,4 +1,5 @@
 using FeAnnaMod.FeAnnaModCode.Character;
+using FeAnnaMod.FeAnnaModCode.Modifiers;
 using FeAnnaMod.FeAnnaModCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -51,6 +52,7 @@ public class CarefulStrike() : FeAnnaModCard(2,
         // Routing self into the Plan pile is a Plan; ensure PlanPower and fire the trigger (Keikaku, etc.).
         if (!Owner.Creature.HasPower<PlanPower>())
             await PowerCmd.Apply<PlanPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+        PlanModifier.AddFromPlay(this);
         await NotifyPlanned(choiceContext, Owner.Creature);
     }
 

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using FeAnnaMod.FeAnnaModCode.Cards;
 using FeAnnaMod.FeAnnaModCode.Character;
+using FeAnnaMod.FeAnnaModCode.Modifiers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -51,6 +52,7 @@ public class MeetingRoomPower : FeAnnaModPower
                 await PowerCmd.Apply<PlanPower>(new ThrowingPlayerChoiceContext(), Owner, 1, Owner, null);
 
             // Routing an attack/skill into the Plan pile is a Plan; fire the trigger (Keikaku, etc.).
+            PlanModifier.AddFromPlay(card);
             await FeAnnaModCard.NotifyPlanned(new ThrowingPlayerChoiceContext(), Owner);
             _routedThisTurn++;
         }

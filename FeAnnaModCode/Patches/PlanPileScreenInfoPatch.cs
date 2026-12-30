@@ -13,7 +13,7 @@ namespace FeAnnaMod.FeAnnaModCode.Patches;
 internal static class PlanPileScreenInfoPatch
 {
     private const string InfoText =
-        "Cards you have [gold]Planned[/gold]. At the start of your turn, draw the top card; it costs 1 less until played.";
+        "Cards you have [gold]Planned[/gold]. At the start of your turn, draw the top card.";
 
     [HarmonyPostfix]
     private static void Postfix(NCardPileScreen __instance)

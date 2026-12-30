@@ -98,5 +98,9 @@ None of these have been compiled against the game or played.
 - **Capital Gains:** draw a card from Plan, hold it until a later turn, then play it: gain 1. Playing
   it again later without Planning it gives nothing. Also try a card from outside this mod.
   With Replay, only the first play should pay, as that is the one that uses the discount.
+- **Plan X:** Plan a card from hand: it shows "Plan 1", the tooltip, and the lower cost, in the Plan pile
+  and in hand. Plan it again unplayed: "Plan 2", costs 2 less. Play it: the line and discount go.
+  Play Careful Strike: it shows "Plan 1" in the Plan pile and is discounted when drawn. Also try a
+  card from outside this mod, and check the "Plan 1" line sits well next to Exhaust/Retain.
 - **Rarity:** Lancefaire and Capital Gains show as Uncommon.
 - **Startup:** no missing-keyword errors now that Spendthrift is gone.

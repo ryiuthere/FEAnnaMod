@@ -1,5 +1,6 @@
 using FeAnnaMod.FeAnnaModCode.Cards;
 using FeAnnaMod.FeAnnaModCode.Character;
+using FeAnnaMod.FeAnnaModCode.Modifiers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -10,8 +11,8 @@ namespace FeAnnaMod.FeAnnaModCode.Powers;
 
 /// <summary>
 /// Drives the Plan mechanic: at the start of the owner's turn, if their Plan pile has cards, draw
-/// one from it into hand with its cost reduced by 1 until played. Applied automatically the first
-/// time a card is planned (see FeAnnaModCard.Plan).
+/// one from it into hand. The discount itself is Plan X on the card (see PlanModifier). Applied
+/// automatically the first time a card is planned (see FeAnnaModCard.Plan).
 /// </summary>
 public class PlanPower : FeAnnaModPower
 {
@@ -34,11 +35,11 @@ public class PlanPower : FeAnnaModPower
         await base.AfterPlayerTurnStart(choiceContext, player);
     }
 
-    // The Plan discount lasts until the card is played. Always use up the mark here, even without
-    // Capital Gains, so a later undiscounted play of the same card can't trigger it.
+    // The Plan discount lasts until the card is played. Always use it up here, so Plan X leaves
+    // the card; Capital Gains pays out if there was any.
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (cardPlay.Card.Owner.Creature == Owner && FeAnnaModCard.ConsumePlanDiscount(cardPlay.Card)
+        if (cardPlay.Card.Owner.Creature == Owner && PlanModifier.Consume(cardPlay.Card)
             && Owner.HasPower<CapitalGainsPower>())
         {
             await PowerCmd.Apply<PocketChangePower>(choiceContext, Owner, CapitalGainsPower.PocketChangePerPlay, Owner, cardPlay.Card);

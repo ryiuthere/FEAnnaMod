@@ -1,5 +1,6 @@
 using System.Linq;
 using FeAnnaMod.FeAnnaModCode.Character;
+using FeAnnaMod.FeAnnaModCode.Modifiers;
 using FeAnnaMod.FeAnnaModCode.Powers;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Combat;
@@ -70,6 +71,7 @@ public class LevinSword() : FeAnnaModCard(2,
         // Routing self into the Plan pile is a Plan; ensure PlanPower and fire the trigger (Keikaku, etc.).
         if (!Owner.Creature.HasPower<PlanPower>())
             await PowerCmd.Apply<PlanPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+        PlanModifier.AddFromPlay(this);
         await NotifyPlanned(choiceContext, Owner.Creature);
     }
 

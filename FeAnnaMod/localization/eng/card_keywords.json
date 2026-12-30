@@ -4,5 +4,5 @@
   "FEANNAMOD-SPEND.title": "Spend",
   "FEANNAMOD-SPEND.description": "#Spend X: Lose X Pocket Change. Only playable if you have at least X Pocket Change.",
   "FEANNAMOD-PLAN.title": "Plan",
-  "FEANNAMOD-PLAN.description": "#Place on the bottom of your Plan pile. At the start of your turn, if your Plan pile has cards, draw one from it with its cost reduced by 1 until played."
+  "FEANNAMOD-PLAN.description": "#Place on the bottom of your Plan pile. It costs 1 less until played.\nAt the start of your turn, draw a card from your Plan pile."
 }
