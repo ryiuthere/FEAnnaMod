@@ -1,6 +1,7 @@
+using System.Linq;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -10,6 +11,7 @@ namespace FeAnnaMod.FeAnnaModCode.Powers;
 
 /// <summary>
 /// Bigger Purse (buff): the first Amount times the owner spends Pocket Change each turn, draw a card.
+/// Playing more copies adds to Amount (Counter stacking), raising the per-turn limit.
 /// </summary>
 public class BiggerPursePower : FeAnnaModPower
 {
@@ -36,11 +38,13 @@ public class BiggerPursePower : FeAnnaModPower
         await base.AfterPowerAmountChanged(choiceContext, power, amount, applier, cardSource);
     }
 
-    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    // Reset at turn end rather than turn start, so start-of-turn spends (Shopping Spree) always count
+    // towards the new turn regardless of the order the powers were played in.
+    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
-        if (player == Owner.Player)
+        if (participants.Contains(Owner))
             _spentThisTurn = 0;
 
-        await base.AfterPlayerTurnStart(choiceContext, player);
+        await base.AfterSideTurnEnd(choiceContext, side, participants);
     }
 }

@@ -1,7 +1,5 @@
-using System.Linq;
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -9,8 +7,9 @@ using MegaCrit.Sts2.Core.HoverTips;
 namespace FeAnnaMod.FeAnnaModCode.Powers;
 
 /// <summary>
-/// Steady (buff, this turn): while active, the owner does not lose Vantage from taking unblocked
-/// attack damage (checked in <see cref="VantagePower"/>). Wears off at the end of the owner's turn.
+/// Steady (buff): while active, the owner does not lose Vantage from taking unblocked
+/// attack damage (checked in <see cref="VantagePower"/>). Wears off at the start of the
+/// owner's next turn, so it covers the enemy turn in between.
 /// </summary>
 public class SteadyVantagePower : FeAnnaModPower
 {
@@ -19,11 +18,11 @@ public class SteadyVantagePower : FeAnnaModPower
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VantagePower>()];
 
-    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (participants.Contains(Owner))
+        if (player == Owner.Player)
             await PowerCmd.Remove(this);
 
-        await base.AfterSideTurnEnd(choiceContext, side, participants);
+        await base.AfterPlayerTurnStart(choiceContext, player);
     }
 }

@@ -1,4 +1,5 @@
-﻿using BaseLib.Abstracts;
+﻿using System.Runtime.CompilerServices;
+using BaseLib.Abstracts;
 using BaseLib.Extensions;
 using BaseLib.Utils;
 using FeAnnaMod.FeAnnaModCode.Character;
@@ -35,15 +36,6 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
     //Uses card_portraits/card_name.png as image path. These should be smaller images.
     public override string PortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
     public override string BetaPortraitPath => $"beta/{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
-
-    /// <summary>Number of Bullion currently in the owner's hand. 0 outside combat.</summary>
-    // Bullion lives in hand (generated there + Retain). Swap to Owner.Piles.SelectMany(p => p.Cards)
-    // if Spendthrift should count Bullion across all piles instead of just hand.
-    protected int BullionInHand =>
-        CombatState is null ? 0 : PileType.Hand.GetPile(Owner).Cards.Count(c => c is Bullion);
-
-    /// <summary>Spendthrift X: true if the owner currently has at least <paramref name="x"/> Bullion.</summary>
-    protected bool HasSpendthrift(int x) => BullionInHand >= x;
 
     /// <summary>Sell X: gain X Pocket Change.</summary>
     protected Task Sell(PlayerChoiceContext choiceContext, decimal x) =>
@@ -151,6 +143,7 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
     {
         await CardPileCmd.Add(card, PileType.Hand, CardPilePosition.Bottom);
         card.EnergyCost.AddUntilPlayed(-1);
+        PlanDiscounted.AddOrUpdate(card, card);
 
         if (card is FeAnnaModCard planned)
         {
@@ -158,6 +151,13 @@ public abstract class FeAnnaModCard(int cost, CardType type, CardRarity rarity, 
             await planned.OnDrawnFromPlan(choiceContext);
         }
     }
+
+    // Cards drawn from a Plan pile and not played since, i.e. still carrying the "until played" discount.
+    // Kept outside the card so base-game and other mods' cards are tracked too; weak keys don't leak.
+    private static readonly ConditionalWeakTable<CardModel, object> PlanDiscounted = new();
+
+    /// <summary>Clear the card's Plan-discount mark. True if it was marked.</summary>
+    public static bool ConsumePlanDiscount(CardModel card) => PlanDiscounted.Remove(card);
 
     // RoundNumber this card was last pulled out of the Plan pile; -1 if never. Player acts once per
     // round, so "same round" == "this turn", and it can't leak across turns if the card is pulled,

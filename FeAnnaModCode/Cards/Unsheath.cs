@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Gain 4 (6) Vantage. This turn, you don't lose Vantage from taking attack damage.
+/// Gain 4 (6) Vantage. Until your next turn, you don't lose Vantage from taking attack damage.
 /// </summary>
 public class Unsheath() : FeAnnaModCard(0,
     CardType.Skill, CardRarity.Uncommon,
