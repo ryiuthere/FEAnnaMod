@@ -52,7 +52,8 @@ Pocket Change. **This bug is still in the code.**
 - Cards cost Pocket Change instead of Energy.
 - Cards you can't afford in Pocket Change are unplayable, even if you have the Energy.
 - Cards that also Spend need both amounts. Invest (cost 2, Spend 3) needs 5.
-- For X-cost cards, X is based on Energy but Pocket Change is spent.
+- For X-cost cards, X is your current Energy, but you pay X Pocket Change and keep the Energy.
+- Armory therefore costs double: X for its cost plus X for its Spend. With 3 Energy it needs 6.
 
 **Planned approach:**
 
@@ -60,7 +61,7 @@ Pocket Change. **This bug is still in the code.**
    original price. Drop the affordability check, and overwrite the recorded price every time.
 2. Block unaffordable cards with the `ShouldPlay` hook. The amount needed is the price plus the
    card's own Spend. All fixed-Spend cards have a `"Spend"` dynamic var, so
-   `card.DynamicVars.ContainsKey("Spend")` finds it. Armory has no such var and needs its own case.
+   `card.DynamicVars.ContainsKey("Spend")` finds it. Armory has no such var and needs its own case (2X in total).
 3. Take the payment before the card's effect (`BeforeCardPlayed`), once per card, not per replay.
    Spear and Liquidate then use what is left. Keep adding one `SpendTrackerPower` per payment.
 4. For X-cost cards: X = current Energy, price = X Pocket Change, Energy is kept. Check in the
@@ -74,12 +75,6 @@ public override bool ShouldPlay(CardModel card, AutoPlayType autoPlayType)
 public override Task BeforeCardPlayed(CardPlay cardPlay)
 ```
 
-**Confirm before coding:**
-
-- Is "Energy is kept" right for X-cost cards, or should the Energy be used up as well?
-- Armory would need 2X Pocket Change under the "both amounts" rule (X as its cost, X as its Spend).
-  Is that intended?
-
 **Watch for:**
 
 - Auto-played cards are normally free, so they probably shouldn't be charged or blocked.
@@ -89,6 +84,8 @@ public override Task BeforeCardPlayed(CardPlay cardPlay)
 
 **Test:** with 3 Pocket Change and two 2-cost cards, playing the first leaves 1 and makes the second
 unplayable, with no Energy spent. Next turn everything costs Energy again.
+With 3 Energy, Armory is unplayable at 5 Pocket Change; at 6 it gives Block 3 times, leaves 0 Pocket
+Change and keeps all 3 Energy.
 
 ## 4. Playtest the changes already made
 
