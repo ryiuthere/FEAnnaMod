@@ -7,10 +7,10 @@ using MegaCrit.Sts2.Core.HoverTips;
 namespace FeAnnaMod.FeAnnaModCode.Cards;
 
 /// <summary>
-/// Power. Whenever you play a Planned card, gain 1 Pocket Change. Costs 1 when upgraded.
+/// Power. Whenever you play a card discounted by Plan, gain 1 Pocket Change. Costs 0 when upgraded.
 /// </summary>
 public class CapitalGains() : FeAnnaModCard(1,
-    CardType.Power, CardRarity.Common,
+    CardType.Power, CardRarity.Uncommon,
     TargetType.Self)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

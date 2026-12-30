@@ -28,7 +28,6 @@ internal static class PlanPileButtonInjector
 {
     private const string ButtonName = "PlanPileButton";
     private const string ScenePath = "res://FeAnnaMod/scenes/plan_pile_button.tscn";
-    private const string LogFile = @"C:\Users\ralst\Documents\feannamod_debug.txt";
 
     // Screen center of the Plan button; read by PlanPile.GetTargetPosition so cards animate here.
     internal static Vector2? PlanButtonCenter;
@@ -178,16 +177,5 @@ internal static class PlanPileButtonInjector
         return button;
     }
 
-    private static void Log(string msg)
-    {
-        MainFile.Logger.Info("PlanPileButton: " + msg);
-        try
-        {
-            System.IO.File.AppendAllText(LogFile, $"{DateTime.Now:HH:mm:ss} {msg}\n");
-        }
-        catch
-        {
-            // ignore file logging failures
-        }
-    }
+    private static void Log(string msg) => MainFile.Logger.Info("PlanPileButton: " + msg);
 }

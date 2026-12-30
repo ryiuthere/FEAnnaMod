@@ -30,7 +30,7 @@
   "FEANNAMOD-AMBUSH.title": "Ambush",
   "FEANNAMOD-AMBUSH.description": "#Deal !Damage! damage to ALL enemies.\nApply !Weak! *Weak to ALL enemies.",
   "FEANNAMOD-UNSHEATH.title": "Unsheath",
-  "FEANNAMOD-UNSHEATH.description": "#Gain !Vantage! *Vantage.\nThis turn, you don't lose *Vantage from taking attack damage.",
+  "FEANNAMOD-UNSHEATH.description": "#Gain !Vantage! *Vantage.\nUntil your next turn, you don't lose *Vantage from taking attack damage.",
   "FEANNAMOD-MERCHANT_FORM.title": "Merchant Form",
   "FEANNAMOD-MERCHANT_FORM.description": "#At the start of your turn, gain !Bullion! *Bullion.",
   "FEANNAMOD-SOLICIT.title": "Solicit",

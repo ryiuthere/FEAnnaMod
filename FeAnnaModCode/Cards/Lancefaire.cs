@@ -10,7 +10,7 @@ namespace FeAnnaMod.FeAnnaModCode.Cards;
 /// Power. Whenever you gain Vantage, deal that much damage to a random enemy. Costs 1 when upgraded.
 /// </summary>
 public class Lancefaire() : FeAnnaModCard(2,
-    CardType.Power, CardRarity.Common,
+    CardType.Power, CardRarity.Uncommon,
     TargetType.Self)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VantagePower>()];
